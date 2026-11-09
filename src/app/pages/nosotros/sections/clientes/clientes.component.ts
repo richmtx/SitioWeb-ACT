@@ -31,6 +31,10 @@ export class NosotrosClientesComponent {
     {
       titulo: 'Empresas y corporativos',
       apoyo: 'Audio para recintos, media y streaming.'
+    },
+    {
+      titulo: 'Público en general',
+      apoyo: 'Micrófonos, audífonos, cables, conectores y refacciones, también para compras individuales.'
     }
   ];
 }

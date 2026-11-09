@@ -15,7 +15,8 @@
     margin: 0 auto;
 }
 
-/* 560px: cinco puntos de dos líneas piden más alto que llave en mano */
+/* El alto lo fija el contenido (756px con seis puntos a 1280+);
+   560px solo queda como piso */
 .clientes__tarjeta {
     position: relative;
     z-index: 0;
@@ -27,9 +28,9 @@
     align-items: center;
 }
 
-/* El texto se queda en el 58% izquierdo, fuera de la luz */
+/* El texto se queda en el 53% izquierdo, fuera de la luz */
 .clientes__contenido {
-    max-width: 58%;
+    max-width: 53%;
 }
 
 /* Blanco sobre azul: 7.84:1 */
@@ -80,8 +81,9 @@
 }
 
 /* El PNG trae 5 de sus 1448px transparentes arriba: × 1448/1443 hace que
-   la luminaria visible (no la caja) rebase la tarjeta 30px. A 1440 pide 39%
-   de ancho; el tope de 40% la deja crecer sin pisar el texto (57% del marco) */
+   la luminaria visible (no la caja) rebase la tarjeta 30px. Con la tarjeta
+   de 756px pide 46.6% de ancho; el tope de 47% la deja crecer y aún deja
+   17px libres hasta el texto (columna de 53%) */
 .clientes__luz {
     position: absolute;
     z-index: 1;
@@ -89,7 +91,7 @@
     bottom: 0;
     height: calc((100% + 30px) * 1.0035);
     width: auto;
-    max-width: 40%;
+    max-width: 47%;
     object-fit: contain;
     object-position: right bottom;
     pointer-events: none;
