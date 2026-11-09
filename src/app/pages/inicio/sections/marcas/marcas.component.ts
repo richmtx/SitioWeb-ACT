@@ -15,8 +15,8 @@ interface Marca {
 
 type Forma = 'ancho' | 'medio' | 'compacto';
 
-/** Fichas por columna, de izquierda a derecha. Suman 25. */
-const FICHAS_POR_COLUMNA = [5, 5, 3, 3, 4, 5];
+/** Fichas por columna, de izquierda a derecha: 5-4-3 | 3-4-5. Suman 24. */
+const FICHAS_POR_COLUMNA = [5, 4, 3, 3, 4, 5];
 
 @Component({
   selector: 'app-inicio-marcas',
@@ -27,7 +27,7 @@ const FICHAS_POR_COLUMNA = [5, 5, 3, 3, 4, 5];
 export class InicioMarcasComponent {
   /** El orden importa: se reparten por columna según FICHAS_POR_COLUMNA */
   readonly marcas: Marca[] = [
-    // Columna 1
+    // Columna 1 (exterior izquierda)
     { nombre: 'Andrew', logo: '/img/marcas/andrew.png', forma: 'compacto' },
     { nombre: 'Arrakis', logo: '/img/marcas/arrakis.png', forma: 'compacto' },
     { nombre: 'Audio-Technica', logo: '/img/marcas/audio-technica.png', forma: 'compacto' },
@@ -38,23 +38,22 @@ export class InicioMarcasComponent {
     { nombre: 'Crown', logo: '/img/marcas/crown.png', forma: 'compacto' },
     { nombre: 'dbx', logo: '/img/marcas/dbx.png', forma: 'compacto' },
     { nombre: 'Elenos', logo: '/img/marcas/elenos.png', forma: 'compacto' },
+    // Columna 3 (interior izquierda)
     { nombre: 'Euro Acoustics', logo: '/img/marcas/euro-acoustics.png', forma: 'compacto' },
-    // Columna 3
     { nombre: 'Feelworld', logo: '/img/marcas/feelworld.png', forma: 'compacto' },
     { nombre: 'Inovonics', logo: '/img/marcas/inovonics.png', forma: 'medio' },
+    // Columna 4 (interior derecha)
     { nombre: 'Jampro', logo: '/img/marcas/jampro.png', forma: 'compacto' },
-    // Columna 4
     { nombre: 'JBL', logo: '/img/marcas/jbl.png', forma: 'compacto' },
     { nombre: 'JK Audio', logo: '/img/marcas/jk-audio.png', forma: 'compacto' },
-    { nombre: 'Mackie', logo: '/img/marcas/mackie.png', forma: 'medio' },
     // Columna 5
+    { nombre: 'Mackie', logo: '/img/marcas/mackie.png', forma: 'medio' },
     { nombre: 'Orban', logo: '/img/marcas/orban.png', forma: 'compacto' },
     { nombre: 'Roland', logo: '/img/marcas/roland.png', forma: 'compacto' },
     { nombre: 'Samson', logo: '/img/marcas/samson.png', forma: 'compacto' },
+    // Columna 6 (exterior derecha)
     { nombre: 'Sennheiser', logo: '/img/marcas/sennheiser.png', forma: 'compacto' },
-    // Columna 6
     { nombre: 'Shure', logo: '/img/marcas/shure.png', forma: 'compacto' },
-    { nombre: 'Sinteck', logo: '/img/marcas/sinteck.png', forma: 'medio' },
     { nombre: 'Telycam', logo: '/img/marcas/telycam.png', forma: 'compacto' },
     { nombre: 'Yamaha', logo: '/img/marcas/yamaha.png', forma: 'compacto' },
     { nombre: 'Yellowtec', logo: '/img/marcas/yellowtec.png', forma: 'compacto' }

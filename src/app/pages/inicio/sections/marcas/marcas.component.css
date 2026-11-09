@@ -55,20 +55,28 @@
     width: auto;
     height: auto;
     object-fit: contain;
-    /* Gris + opacidad: el gris solo quita el color; la opacidad empareja los logos oscuros */
+}
+
+/* Gris + opacidad: el gris solo quita el color; la opacidad empareja los logos oscuros.
+   El logo del bloque central recibe el mismo tratamiento que las fichas. */
+.ficha__logo,
+.marcas__logo-centro {
     filter: grayscale(1);
     opacity: 0.72;
 }
 
 /* La ficha recupera su color al pasar el mouse (o con foco, si algún día es enlace) */
 .ficha:hover .ficha__logo,
-.ficha:focus-within .ficha__logo {
+.ficha:focus-within .ficha__logo,
+.marcas__tarjeta:hover .marcas__logo-centro,
+.marcas__tarjeta:focus-within .marcas__logo-centro {
     filter: grayscale(0);
     opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .ficha__logo {
+    .ficha__logo,
+    .marcas__logo-centro {
         transition: filter 200ms ease, opacity 200ms ease;
     }
 }
@@ -106,18 +114,24 @@
     text-align: center;
 }
 
+/* Mismo fondo que las fichas: el borde es lo que la separa de ellas */
 .marcas__tarjeta {
     height: 184px;
-    background: var(--act-marino);
+    background: var(--act-fondo-suave);
+    border: 1px solid var(--act-borde);
     border-radius: 22px;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.marcas__logo-act {
-    height: 76px;
+/* Sinteck Next mide 4.3:1 y trae leyenda: a 74px de alto "RADIO EXPERTS"
+   queda en ~11px, legible. Ocupa ~2/3 del ancho, como el de ACT en área. */
+.marcas__logo-centro {
+    max-width: min(318px, 78%);
+    max-height: 74px;
     width: auto;
+    height: auto;
 }
 
 .marcas__titulo {
@@ -139,7 +153,7 @@
 
 /* ═══ Responsivo ═══ */
 
-/* Bloque central arriba; las 25 fichas en retícula sin escalonar */
+/* Bloque central arriba; las 24 fichas en retícula sin escalonar */
 @media (max-width: 1023px) {
     .marcas__fila {
         max-width: 640px;
