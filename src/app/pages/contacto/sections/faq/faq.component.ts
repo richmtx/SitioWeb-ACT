@@ -31,6 +31,10 @@ export class ContactoFaqComponent {
     {
       pregunta: '¿Manejan stock?',
       respuesta: 'Manejamos stock de los equipos más comerciales: micrófonos, mezcladoras, bocinas, audífonos, cables y conectores, entre otros.'
+    },
+    {
+      pregunta: '¿Qué formas de pago aceptan?',
+      respuesta: 'Aceptamos transferencia bancaria, efectivo, tarjetas de crédito y débito, y cheques.'
     }
   ];
 }
