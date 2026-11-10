@@ -1,0 +1,36 @@
+<section class="datos" aria-labelledby="datos-titulo">
+  <h2 id="datos-titulo" class="datos__titulo">Sus datos</h2>
+  <p class="datos__texto">Con esto le respondemos. Todos los campos son obligatorios salvo el mensaje.</p>
+
+  <!-- ngNativeValidate: sin él, FormsModule pone novalidate y `required` no frenaría el envío -->
+  <form class="datos__form" (ngSubmit)="enviar()" ngNativeValidate>
+    <div class="campo">
+      <label class="campo__etiqueta" for="cot-nombre">Nombre <span class="campo__req" aria-hidden="true">*</span></label>
+      <input class="campo__control" id="cot-nombre" name="nombre" type="text" autocomplete="name" required>
+    </div>
+    <div class="campo">
+      <label class="campo__etiqueta" for="cot-empresa">Empresa o estación <span class="campo__req" aria-hidden="true">*</span></label>
+      <input class="campo__control" id="cot-empresa" name="empresa" type="text" autocomplete="organization" required>
+    </div>
+    <div class="campo">
+      <label class="campo__etiqueta" for="cot-correo">Correo electrónico <span class="campo__req" aria-hidden="true">*</span></label>
+      <input class="campo__control" id="cot-correo" name="correo" type="email" autocomplete="email" required>
+    </div>
+    <div class="campo">
+      <label class="campo__etiqueta" for="cot-celular">Celular <span class="campo__req" aria-hidden="true">*</span></label>
+      <input class="campo__control" id="cot-celular" name="celular" type="tel" autocomplete="tel" required>
+    </div>
+    <div class="campo">
+      <label class="campo__etiqueta" for="cot-ciudad">Ciudad y estado <span class="campo__req" aria-hidden="true">*</span></label>
+      <input class="campo__control" id="cot-ciudad" name="ciudad" type="text" autocomplete="address-level2" required>
+    </div>
+    <div class="campo">
+      <label class="campo__etiqueta" for="cot-mensaje">Mensaje</label>
+      <textarea class="campo__control campo__control--area" id="cot-mensaje" name="mensaje" rows="4"></textarea>
+    </div>
+
+    <button class="datos__boton" type="submit">Enviar solicitud</button>
+  </form>
+
+  <p class="datos__nota">No mostramos precios en el sitio. Le enviamos la cotización por correo.</p>
+</section>

@@ -1,0 +1,47 @@
+/* El host es inline por defecto: block conserva el ancho completo de la franja */
+:host {
+    display: block;
+}
+
+/* Primera sección: 64px bajo el navbar; la solicitud no lleva padding superior */
+.encabezado {
+    background: var(--act-superficie);
+    padding: 64px 0 48px;
+}
+
+/* Alineado a la izquierda, con las columnas de abajo */
+.encabezado__contenedor {
+    max-width: var(--act-contenedor);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Negro sobre blanco: 21:1 */
+.encabezado__titulo {
+    font-size: clamp(32px, 3.6vw, 44px);
+    line-height: 1.07;
+    letter-spacing: -0.03em;
+    color: var(--act-negro);
+}
+
+/* Gris fuerte sobre blanco: 7.56:1. 62ch mantiene la línea legible */
+.encabezado__texto {
+    max-width: 62ch;
+    margin: 16px 0 0;
+    font-size: 17px;
+    color: var(--act-gris-fuerte);
+}
+
+@media (max-width: 767px) {
+    .encabezado {
+        padding: 48px 0 32px;
+    }
+
+    .encabezado__contenedor {
+        padding: 0 16px;
+    }
+
+    .encabezado__texto {
+        font-size: 16px;
+    }
+}

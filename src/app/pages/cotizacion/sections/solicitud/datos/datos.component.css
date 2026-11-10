@@ -1,0 +1,111 @@
+:host {
+    display: block;
+}
+
+.datos {
+    padding: 32px;
+    border-radius: 24px;
+    background: var(--act-marino-050);
+}
+
+/* Negro sobre marino-050: 18.3:1 */
+.datos__titulo {
+    font-size: 22px;
+    color: var(--act-negro);
+}
+
+/* Gris fuerte y no gris: el gris da 4.21:1 sobre marino-050; este, 6.58:1 */
+.datos__texto,
+.datos__nota {
+    margin: 8px 0 24px;
+    font-size: 15px;
+    color: var(--act-gris-fuerte);
+}
+
+.datos__nota {
+    margin: 16px 0 0;
+    font-size: 13px;
+}
+
+.datos__form {
+    display: grid;
+    gap: 20px;
+}
+
+.campo {
+    display: grid;
+    gap: 8px;
+}
+
+/* Pizarra sobre marino-050: 10.7:1 */
+.campo__etiqueta {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--act-pizarra);
+}
+
+/* Rojo sobre marino-050: 5.9:1 */
+.campo__req {
+    color: var(--smpte-rojo);
+}
+
+/* Mismo campo que Contacto. 16px: por debajo, iOS hace zoom al enfocar */
+.campo__control {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--act-carbon);
+    background: var(--act-superficie);
+    border: 1px solid var(--act-borde);
+    border-radius: 10px;
+    transition: border-color 150ms ease-out;
+}
+
+.campo__control--area {
+    resize: vertical;
+}
+
+/* Mismo botón que Contacto. Pizarra sobre ámbar: 7.2:1; sobre ámbar-600: 5.6:1 */
+.datos__boton {
+    width: 100%;
+    min-height: 52px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--act-ambar);
+    color: var(--act-pizarra);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 150ms ease;
+}
+
+.datos__boton:hover,
+.datos__boton:focus-visible {
+    background: var(--act-ambar-600);
+}
+
+/* El ámbar solo da 1.7:1 sobre blanco: el anillo marino es el indicador real */
+.campo__control:focus-visible {
+    border-color: var(--act-ambar);
+}
+
+.campo__control:focus-visible,
+.datos__boton:focus-visible {
+    outline: 2px solid var(--act-marino);
+    outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+    .datos {
+        padding: 24px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .campo__control,
+    .datos__boton {
+        transition: none;
+    }
+}

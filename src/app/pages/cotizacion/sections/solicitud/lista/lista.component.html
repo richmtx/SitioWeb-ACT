@@ -1,0 +1,54 @@
+<section class="lista" aria-labelledby="lista-titulo">
+  <div class="lista__cabecera">
+    <h2 id="lista-titulo" class="lista__titulo" tabindex="-1" #titulo>Equipos en su solicitud</h2>
+    <span class="lista__conteo">{{ cotizacion.totalArticulos() }} {{ cotizacion.totalArticulos() === 1 ? 'equipo' : 'equipos' }}</span>
+  </div>
+
+  @if (cotizacion.vacio()) {
+    <div class="vacio">
+      <p class="vacio__titulo">Todavía no ha agregado equipos.</p>
+      <p class="vacio__texto">Puede recorrer el catálogo e ir agregando lo que necesite, o describirlo en el mensaje y nosotros le ayudamos a definirlo.</p>
+      <a class="vacio__boton" routerLink="/productos">Ver catálogo de productos</a>
+    </div>
+  } @else {
+    <ul class="lista__items">
+      @for (a of cotizacion.articulos(); track a.id) {
+        <li class="art">
+          <div class="art__img">
+            <!-- Decorativa: la marca y el modelo van en texto al lado -->
+            @if (a.imagen) {
+              <img [src]="a.imagen" alt="" width="76" height="76" loading="lazy">
+            }
+          </div>
+
+          <div class="art__info">
+            <p class="art__marca">{{ a.marca }}</p>
+            <h3 class="art__modelo">{{ a.modelo }}</h3>
+            <p class="art__desc">{{ a.descripcion }}</p>
+          </div>
+
+          <div class="art__cantidad" role="group" [attr.aria-label]="'Cantidad de ' + a.modelo">
+            <button class="art__paso" type="button"
+                    [attr.aria-label]="'Quitar una unidad de ' + a.modelo"
+                    [attr.aria-disabled]="a.cantidad <= 1"
+                    (click)="cambiar(a, -1)">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10"/></svg>
+            </button>
+            <span class="art__numero" aria-live="polite">{{ a.cantidad }}</span>
+            <button class="art__paso" type="button"
+                    [attr.aria-label]="'Agregar una unidad de ' + a.modelo"
+                    (click)="cambiar(a, 1)">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg>
+            </button>
+          </div>
+
+          <button class="art__quitar" type="button"
+                  [attr.aria-label]="'Quitar ' + a.modelo + ' de la solicitud'"
+                  (click)="quitar(a)">Quitar</button>
+        </li>
+      }
+    </ul>
+
+    <a class="lista__seguir" routerLink="/productos">Seguir agregando equipos <span aria-hidden="true">→</span></a>
+  }
+</section>
