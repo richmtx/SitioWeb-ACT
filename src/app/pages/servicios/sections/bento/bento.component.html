@@ -8,12 +8,10 @@
         <article [id]="servicio.clave"
             class="servicio servicio--{{ servicio.tipo }} servicio--{{ servicio.clave }}">
 
-            <!-- Bloque de color decorativo; el color lo pone la clase de la tarjeta -->
-            <div class="servicio__media" aria-hidden="true"></div>
-
-            @if (servicio.tipo === 'foto') {
-            <div class="servicio__velo" aria-hidden="true"></div>
-            }
+            <!-- alt vacío: el título y el texto ya describen la tarjeta -->
+            <img class="servicio__media" [src]="'/img/' + servicio.clave + '.webp'" alt=""
+                [width]="servicio.ancho" [height]="servicio.alto"
+                [attr.loading]="$first ? 'eager' : 'lazy'">
 
             <div class="servicio__cuerpo">
                 <p class="servicio__etiqueta">{{ servicio.etiqueta }}</p>
