@@ -1,0 +1,66 @@
+<section class="catalogo" aria-labelledby="catalogo-titulo">
+  <div class="catalogo__contenedor">
+    <h2 id="catalogo-titulo" class="oculto">Catálogo</h2>
+
+    <!-- Renglón 1: categorías -->
+    <div class="fichas" role="group" aria-label="Filtrar por categoría">
+      <button #fichaTodos class="ficha" type="button"
+              [attr.aria-pressed]="categoria() === null"
+              (click)="categoria.set(null)">Todos</button>
+      @for (c of categorias; track c) {
+        <button class="ficha" type="button"
+                [attr.aria-pressed]="categoria() === c"
+                (click)="categoria.set(c)">{{ c }}</button>
+      }
+    </div>
+
+    <!-- Renglón 2: marca, búsqueda y conteo -->
+    <div class="barra">
+      <div class="barra__campo">
+        <label class="oculto" for="filtro-marca">Marca</label>
+        <select id="filtro-marca" class="control control--select"
+                [value]="marca()" (change)="alElegirMarca($event)">
+          <option value="">Todas las marcas</option>
+          @for (m of marcas; track m) {
+            <option [value]="m" [selected]="marca() === m">{{ m }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="barra__campo barra__campo--busqueda">
+        <label class="oculto" for="filtro-busqueda">Buscar por marca o modelo</label>
+        <svg class="barra__lupa" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+          <circle cx="9" cy="9" r="6"/><path d="m13.5 13.5 4 4"/>
+        </svg>
+        <input id="filtro-busqueda" class="control control--busqueda" type="search"
+               placeholder="Buscar por marca o modelo" autocomplete="off"
+               [value]="busqueda()" (input)="alBuscar($event)">
+      </div>
+
+      <p class="barra__conteo" role="status">
+        {{ filtrados().length }} {{ filtrados().length === 1 ? 'producto' : 'productos' }}
+      </p>
+    </div>
+
+    @if (filtrados().length) {
+      <ul class="reticula">
+        @for (p of filtrados(); track p.id) {
+          <li>
+            <app-producto-tarjeta [producto]="p"
+                                  [agregado]="enSolicitud().has(p.id)"
+                                  (alternar)="alternar(p)" />
+          </li>
+        }
+      </ul>
+    } @else {
+      <div class="vacio">
+        <p class="vacio__titulo">No hay productos con esos filtros.</p>
+        <p class="vacio__texto">Pruebe con otra categoría o marca, o escriba menos letras en la búsqueda.</p>
+        <button class="vacio__boton" type="button" (click)="limpiar()">Limpiar filtros</button>
+      </div>
+    }
+
+    <!-- Siempre en el DOM: si aparece junto con el texto, algunos lectores no la anuncian -->
+    <p class="oculto" aria-live="polite">{{ anuncio() }}</p>
+  </div>
+</section>

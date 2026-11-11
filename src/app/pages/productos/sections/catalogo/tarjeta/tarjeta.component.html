@@ -1,0 +1,29 @@
+@let p = producto();
+<article class="tarjeta">
+  <div class="tarjeta__foto">
+    @if (p.imagen) {
+      <!-- Decorativa: la marca y el modelo van en texto debajo -->
+      <img [src]="p.imagen" alt="" width="400" height="300" loading="lazy" decoding="async">
+    } @else {
+      <span class="tarjeta__marcador" aria-hidden="true">Fotografía</span>
+    }
+  </div>
+
+  <div class="tarjeta__cuerpo">
+    <p class="tarjeta__marca">{{ p.marca }}</p>
+    <h3 class="tarjeta__modelo">{{ p.modelo }}</h3>
+    <p class="tarjeta__desc">{{ p.descripcion }}</p>
+
+    <!-- Sin precio y sin "Ver detalle": instrucción del cliente / la página no existe -->
+    <button class="tarjeta__boton" type="button"
+            [class.tarjeta__boton--agregado]="agregado()"
+            (click)="alternar.emit()">
+      @if (agregado()) {
+        Agregado <span aria-hidden="true">✓</span>
+        <span class="oculto">: {{ p.modelo }}. Pulse para quitarlo.</span>
+      } @else {
+        Agregar a cotización<span class="oculto">: {{ p.modelo }}</span>
+      }
+    </button>
+  </div>
+</article>

@@ -1,0 +1,198 @@
+:host {
+    display: block;
+}
+
+.catalogo {
+    background: var(--act-superficie);
+    padding: 0 24px 64px;
+}
+
+.catalogo__contenedor {
+    max-width: var(--act-contenedor);
+    margin: 0 auto;
+}
+
+.oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ── Renglón 1: fichas. pizarra/blanco 12.3:1; blanco/marino 19.3:1 ── */
+.fichas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ficha {
+    height: 40px;
+    padding: 0 18px;
+    border: 1px solid var(--act-borde);
+    border-radius: 999px;
+    background: var(--act-superficie);
+    color: var(--act-pizarra);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 150ms ease, background 150ms ease;
+}
+
+.ficha:hover {
+    border-color: var(--act-pizarra);
+}
+
+.ficha[aria-pressed="true"] {
+    border-color: var(--act-marino);
+    background: var(--act-marino);
+    color: var(--act-superficie);
+}
+
+/* ── Renglón 2 ── */
+.barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0 32px;
+}
+
+.barra__campo {
+    position: relative;
+}
+
+.barra__campo--busqueda {
+    flex: 0 1 320px;
+}
+
+.control {
+    width: 100%;
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--act-borde);
+    border-radius: 10px;
+    background: var(--act-superficie);
+    color: var(--act-carbon);
+    font: inherit;
+    font-size: 16px;
+}
+
+.control--select {
+    min-width: 220px;
+    cursor: pointer;
+}
+
+.control--busqueda {
+    padding-left: 42px;
+}
+
+.control::placeholder {
+    color: var(--act-gris);
+    opacity: 1;
+}
+
+.barra__lupa {
+    position: absolute;
+    left: 14px;
+    top: 13px;
+    fill: none;
+    stroke: var(--act-gris);
+    stroke-width: 2;
+    stroke-linecap: round;
+    pointer-events: none;
+}
+
+/* Gris fuerte sobre blanco: 7.56:1 */
+.barra__conteo {
+    margin: 0 0 0 auto;
+    font-size: 14px;
+    color: var(--act-gris-fuerte);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Retícula: 3 / 2 / 1 columnas ── */
+.reticula {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* El ámbar da 1.7:1 sobre blanco: el anillo es marino */
+.ficha:focus-visible,
+.control:focus-visible,
+.vacio__boton:focus-visible {
+    outline: 2px solid var(--act-marino);
+    outline-offset: 2px;
+}
+
+/* ── Sin resultados ── */
+.vacio {
+    padding: 48px 24px;
+    border: 1px dashed var(--act-borde);
+    border-radius: 20px;
+    text-align: center;
+}
+
+.vacio__titulo {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--act-negro);
+}
+
+.vacio__texto {
+    margin: 8px 0 20px;
+    font-size: 15px;
+    color: var(--act-gris-fuerte);
+}
+
+.vacio__boton {
+    height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--act-marino);
+    color: var(--act-superficie);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (max-width: 1199px) {
+    .reticula {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .catalogo {
+        padding: 0 16px 48px;
+    }
+
+    .barra__campo,
+    .barra__campo--busqueda {
+        flex: 1 1 100%;
+    }
+
+    .barra__conteo {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 639px) {
+    .reticula {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ficha {
+        transition: none;
+    }
+}

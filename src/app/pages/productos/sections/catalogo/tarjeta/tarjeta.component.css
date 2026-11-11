@@ -1,0 +1,118 @@
+/* Alto completo de la celda: todas las tarjetas del renglón miden igual */
+:host {
+    display: block;
+    height: 100%;
+}
+
+.oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.tarjeta {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--act-borde);
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--act-superficie);
+}
+
+.tarjeta__foto {
+    aspect-ratio: 4 / 3;
+    background: var(--act-fondo-suave);
+    display: grid;
+    place-items: center;
+}
+
+.tarjeta__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Gris sobre fondo-suave: 4.55:1 */
+.tarjeta__marcador {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--act-gris);
+}
+
+.tarjeta__cuerpo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 24px 24px;
+}
+
+/* Gris sobre blanco: 4.83:1 */
+.tarjeta__marca {
+    margin: 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--act-gris);
+}
+
+.tarjeta__modelo {
+    margin-top: 4px;
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--act-negro);
+}
+
+.tarjeta__desc {
+    margin: 8px 0 20px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--act-gris-fuerte);
+}
+
+/* Pizarra sobre ámbar 7.2:1 (hover ámbar-600 5.6:1); agregado: pizarra/blanco 12.3:1 */
+.tarjeta__boton {
+    margin-top: auto;
+    height: 44px;
+    border: 2px solid var(--act-ambar);
+    border-radius: 8px;
+    background: var(--act-ambar);
+    color: var(--act-pizarra);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease;
+}
+
+.tarjeta__boton:hover {
+    background: var(--act-ambar-600);
+    border-color: var(--act-ambar-600);
+}
+
+.tarjeta__boton--agregado {
+    background: var(--act-superficie);
+    border-color: var(--act-ambar);
+}
+
+.tarjeta__boton--agregado:hover {
+    background: var(--act-ambar-050);
+}
+
+/* El ámbar da 1.7:1 sobre blanco: el anillo es marino */
+.tarjeta__boton:focus-visible {
+    outline: 2px solid var(--act-marino);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tarjeta__boton {
+        transition: none;
+    }
+}
