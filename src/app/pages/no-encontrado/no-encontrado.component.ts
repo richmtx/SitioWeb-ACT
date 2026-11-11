@@ -1,5 +1,4 @@
-import { Component, inject } from '@angular/core';
-import { Title } from '@angular/platform-browser';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -8,8 +7,4 @@ import { RouterLink } from '@angular/router';
   templateUrl: './no-encontrado.component.html',
   styleUrl: './no-encontrado.component.css'
 })
-export class NoEncontradoComponent {
-  constructor() {
-    inject(Title).setTitle('Página no encontrada — ACT');
-  }
-}
+export class NoEncontradoComponent {}
