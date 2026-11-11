@@ -1,0 +1,55 @@
+:host {
+    display: block;
+}
+
+/* Por debajo del navbar (z-index 100): el menú móvil abierto lo tapa */
+.whatsapp {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--act-whatsapp);
+    color: var(--act-superficie);
+    /* El verde sobre blanco ronda 2:1; la sombra le da el borde de 3:1 */
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    transition: background 150ms ease, transform 150ms ease;
+}
+
+.whatsapp:hover {
+    background: var(--act-whatsapp-600);
+    transform: scale(1.06);
+}
+
+/* Anillo doble (blanco + marino): se ve sobre el verde, sobre fondos
+   claros y sobre la tarjeta marino del pie */
+.whatsapp:focus-visible {
+    outline: 3px solid var(--act-marino);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--act-superficie), 0 4px 16px rgba(0, 0, 0, 0.22);
+}
+
+.whatsapp__icono {
+    width: 28px;
+    height: 28px;
+}
+
+@media (max-width: 639px) {
+    .whatsapp {
+        right: 16px;
+        bottom: 16px;
+        width: 52px;
+        height: 52px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .whatsapp:hover {
+        transform: none;
+    }
+}

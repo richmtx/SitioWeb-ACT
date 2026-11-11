@@ -33,6 +33,11 @@
     /* Estado */
     --act-exito: #0E7C66;
 
+    /* Excepción: verde de la marca WhatsApp, no es parte de la paleta de ACT.
+       Solo lo usa el botón flotante de WhatsApp. */
+    --act-whatsapp: #25D366;
+    --act-whatsapp-600: #1EBE5D;
+
     /* Barras SMPTE — versión atenuada, convive con la marca */
     --smpte-gris: #A8A8A8;
     --smpte-amarillo: #C9A227;
