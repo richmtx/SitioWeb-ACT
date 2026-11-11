@@ -7,8 +7,8 @@
                 Más de 35 años en soluciones para radio y televisión.
             </p>
             <ul class="nav__utilidad-lista">
-                <li><a class="nav__utilidad-enlace" href="/servicios#soporte">Soporte</a></li>
-                <li><a class="nav__utilidad-enlace" href="/contacto">Atención a clientes</a></li>
+                <li><a class="nav__utilidad-enlace" routerLink="/servicios" fragment="soporte">Soporte</a></li>
+                <li><a class="nav__utilidad-enlace" routerLink="/contacto">Atención a clientes</a></li>
                 <li><span class="nav__pais">México</span></li>
             </ul>
         </div>
@@ -18,7 +18,7 @@
     <div class="nav__principal">
         <div class="nav__contenedor nav__principal-fila">
 
-            <a class="nav__marca" href="/" aria-label="ACT — ir al inicio">
+            <a class="nav__marca" routerLink="/" aria-label="ACT — ir al inicio">
                 <img class="nav__logo" src="/img/logo-act.png" alt="" width="572" height="176"
                     loading="eager" decoding="sync">
                 <span class="nav__descriptor">
@@ -39,16 +39,16 @@
                 <ul class="nav__lista">
                     @for (enlace of enlaces; track enlace.url) {
                     <li>
-                        <a class="nav__enlace" [href]="enlace.url" [class.nav__enlace--activo]="esActivo(enlace.url)"
-                            [attr.aria-current]="esActivo(enlace.url) ? 'page' : null" (click)="cerrarMenu()">
+                        <a class="nav__enlace" [routerLink]="enlace.url" routerLinkActive="nav__enlace--activo"
+                            [routerLinkActiveOptions]="{ exact: enlace.url === '/' }" ariaCurrentWhenActive="page">
                             {{ enlace.etiqueta }}
                         </a>
                     </li>
                     }
                 </ul>
 
-                <a class="nav__cta" href="/cotizacion" [class.nav__cta--activo]="esActivo('/cotizacion')"
-                    [attr.aria-current]="esActivo('/cotizacion') ? 'page' : null" (click)="cerrarMenu()">
+                <a class="nav__cta" routerLink="/cotizacion" routerLinkActive="nav__cta--activo"
+                    ariaCurrentWhenActive="page">
                     Solicitar cotización
                 </a>
             </nav>
