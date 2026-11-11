@@ -1,0 +1,38 @@
+<section class="no-encontrado">
+    <div class="no-encontrado__contenido">
+        <!-- Patrón de barras SMPTE: siete barras arriba y el pie oscuro abajo -->
+        <div class="pantalla" aria-hidden="true">
+            <div class="pantalla__barras">
+                <div class="pantalla__barra pantalla__barra--gris"></div>
+                <div class="pantalla__barra pantalla__barra--amarillo"></div>
+                <div class="pantalla__barra pantalla__barra--cian"></div>
+                <div class="pantalla__barra pantalla__barra--verde"></div>
+                <div class="pantalla__barra pantalla__barra--magenta"></div>
+                <div class="pantalla__barra pantalla__barra--rojo"></div>
+                <div class="pantalla__barra pantalla__barra--azul"></div>
+            </div>
+            <div class="pantalla__pie"></div>
+        </div>
+
+        <p class="no-encontrado__codigo">Error 404</p>
+        <h1 class="no-encontrado__titulo">Esta página salió del aire.</h1>
+        <p class="no-encontrado__texto">
+            La dirección que buscó no existe o cambió de lugar. Desde aquí puede regresar al inicio
+            o ir directo a lo que necesita.
+        </p>
+
+        <div class="no-encontrado__acciones">
+            <a class="boton boton--primario" routerLink="/">Ir al inicio</a>
+            <a class="boton boton--contorno" routerLink="/productos">Ver productos</a>
+        </div>
+
+        <nav class="no-encontrado__enlaces" aria-label="Otras secciones">
+            <ul>
+                <li><a routerLink="/servicios">Servicios</a></li>
+                <li><a routerLink="/nosotros">Nosotros</a></li>
+                <li><a routerLink="/contacto">Contacto</a></li>
+                <li><a routerLink="/cotizacion">Solicitar cotización</a></li>
+            </ul>
+        </nav>
+    </div>
+</section>

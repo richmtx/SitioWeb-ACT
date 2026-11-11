@@ -5,6 +5,7 @@ import { NosotrosComponent } from './pages/nosotros/nosotros.component';
 import { ProductosComponent } from './pages/productos/productos.component';
 import { ContactoComponent } from './pages/contacto/contacto.component';
 import { CotizacionComponent } from './pages/cotizacion/cotizacion.component';
+import { NoEncontradoComponent } from './pages/no-encontrado/no-encontrado.component';
 
 export const routes: Routes = [
     {
@@ -37,5 +38,7 @@ export const routes: Routes = [
         component: CotizacionComponent,
         title: 'Solicitar cotización — ACT'
     },
-    { path: '**', redirectTo: '' }
+    // /404 se prerrenderiza; el comodín atrapa cualquier otra dirección y va siempre al último
+    { path: '404', component: NoEncontradoComponent },
+    { path: '**', component: NoEncontradoComponent }
 ];

@@ -1,0 +1,162 @@
+:host {
+    display: block;
+}
+
+/* Padding inferior amplio: el pie no se sube en pantallas altas */
+.no-encontrado {
+    padding: 96px 0 120px;
+    background: var(--act-superficie);
+    text-align: center;
+}
+
+.no-encontrado__contenido {
+    width: min(560px, 100% - 32px);
+    margin-inline: auto;
+}
+
+/* ═══ Patrón de prueba ═══ */
+.pantalla {
+    display: grid;
+    grid-template-rows: 3fr 1fr;
+    max-width: 320px;
+    aspect-ratio: 16 / 9;
+    margin-inline: auto;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.pantalla__barras {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.pantalla__barra--gris { background: var(--smpte-gris); }
+.pantalla__barra--amarillo { background: var(--smpte-amarillo); }
+.pantalla__barra--cian { background: var(--smpte-cian); }
+.pantalla__barra--verde { background: var(--smpte-verde); }
+.pantalla__barra--magenta { background: var(--smpte-magenta); }
+.pantalla__barra--rojo { background: var(--smpte-rojo); }
+.pantalla__barra--azul { background: var(--smpte-azul); }
+
+.pantalla__pie {
+    background: var(--act-marino);
+}
+
+/* ═══ Texto ═══ */
+.no-encontrado__codigo {
+    margin: 32px 0 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--act-gris);
+}
+
+.no-encontrado__titulo {
+    margin-top: 12px;
+    font-size: clamp(26px, 3vw, 36px);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--act-negro);
+}
+
+.no-encontrado__texto {
+    margin: 16px 0 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--act-gris-fuerte);
+}
+
+/* ═══ Botones ═══ */
+.no-encontrado__acciones {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 150ms ease;
+}
+
+/* Texto oscuro sobre ámbar: --act-ambar-texto daría 2.85:1 */
+.boton--primario {
+    background: var(--act-ambar);
+    color: var(--act-pizarra);
+}
+
+.boton--primario:hover {
+    background: var(--act-ambar-600);
+}
+
+.boton--contorno {
+    background: var(--act-superficie);
+    border: 1px solid var(--act-marino);
+    color: var(--act-marino);
+}
+
+.boton--contorno:hover {
+    background: var(--act-marino-050);
+}
+
+/* ═══ Enlaces ═══ */
+.no-encontrado__enlaces {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--act-borde);
+}
+
+.no-encontrado__enlaces ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Padding vertical: área de toque cómoda sin cambiar el aspecto */
+.no-encontrado__enlaces a {
+    display: inline-block;
+    padding: 8px 0;
+    font-size: 14.5px;
+    color: var(--act-enlace);
+    text-decoration: none;
+}
+
+.no-encontrado__enlaces a:hover {
+    text-decoration: underline;
+}
+
+.no-encontrado a:focus-visible {
+    outline: 2px solid var(--act-marino);
+    outline-offset: 2px;
+}
+
+@media (max-width: 479.98px) {
+    .no-encontrado__acciones {
+        flex-direction: column;
+    }
+
+    /* Apilados: el padding de cada enlace ya da la separación */
+    .no-encontrado__enlaces ul {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .boton {
+        transition: none;
+    }
+}
