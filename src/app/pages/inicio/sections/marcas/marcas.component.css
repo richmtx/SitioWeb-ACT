@@ -153,6 +153,14 @@
 
 /* ═══ Responsivo ═══ */
 
+/* Retícula escalonada: el texto baja hasta librar las columnas vecinas.
+   Columnas interiores (Inovonics | JK Audio): 36 + 3×120 + 2×12 = 420px.
+   Tarjeta central: 96 + 184 = 280px → 280 + 168 = 448px, 28px bajo ellas.
+   Las exteriores llegan a 708px: el bloque cabe sin alargar la sección. */
+@media (min-width: 1024px) {
+    .marcas__titulo { margin-top: 168px; }
+}
+
 /* Bloque central arriba; las 24 fichas en retícula sin escalonar */
 @media (max-width: 1023px) {
     .marcas__fila {
