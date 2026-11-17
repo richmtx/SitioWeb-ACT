@@ -1,4 +1,6 @@
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute } from '@angular/router';
 import { PRODUCTOS } from '../../../../data/productos.data';
 import { CATEGORIAS, Categoria, Producto } from '../../../../models/producto';
 import { CotizacionService } from '../../../../services/cotizacion.service';
@@ -43,6 +45,17 @@ export class ProductosCatalogoComponent {
 
   /** Texto de la región aria-live */
   protected readonly anuncio = signal('');
+
+  /* ?categoria= solo es de entrada (tarjetas de Inicio): elegir otra ficha
+     no reescribe la URL. Lo que no coincida exacto con el modelo cae en "Todos".
+     Suscripción y no snapshot: si se llega a /productos estando ya aquí, el
+     componente se reutiliza y el parámetro nuevo también debe aplicarse. */
+  constructor() {
+    inject(ActivatedRoute).queryParamMap.pipe(takeUntilDestroyed()).subscribe(params => {
+      const pedida = params.get('categoria');
+      this.categoria.set(CATEGORIAS.find(c => c === pedida) ?? null);
+    });
+  }
 
   protected alBuscar(evento: Event): void {
     this.busqueda.set((evento.target as HTMLInputElement).value);

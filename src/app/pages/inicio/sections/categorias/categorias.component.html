@@ -1,0 +1,27 @@
+<section class="categorias" aria-labelledby="categorias-titulo">
+  <div class="categorias__contenedor">
+    <div class="categorias__encabezado">
+      <div>
+        <h2 id="categorias-titulo" class="categorias__titulo">Qué manejamos.</h2>
+        <p class="categorias__texto">Cinco familias de equipo, de la cabina a la torre.</p>
+      </div>
+      <a class="categorias__todo" routerLink="/productos">Ver todo el catálogo <span class="flecha" aria-hidden="true">→</span></a>
+    </div>
+
+    <ul class="reticula">
+      @for (c of tarjetas; track c.nombre) {
+        <li>
+          <a class="tarjeta" routerLink="/productos" [queryParams]="{ categoria: c.nombre }"
+             [style.--franja]="c.color">
+            <svg class="tarjeta__icono" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+              <path [attr.d]="c.icono"/>
+            </svg>
+            <h3 class="tarjeta__nombre">{{ c.nombre }}</h3>
+            <p class="tarjeta__texto">{{ c.descripcion }}</p>
+            <span class="tarjeta__ver">Ver <span class="flecha" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
