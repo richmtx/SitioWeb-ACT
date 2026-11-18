@@ -13,6 +13,25 @@
   <link rel="icon" type="image/png" href="img/favicon-barras-180.png" sizes="180x180">
   <link rel="apple-touch-icon" href="img/favicon-barras-180.png">
 
+  <!-- El HTML prerenderizado no trae la pastilla del navbar (la solicitud vive en
+       localStorage). Esto solo reserva su hueco para que el botón no cambie de ancho
+       al hidratar; el navbar quita el atributo en cuanto pinta la pastilla real. -->
+  <script>
+    try {
+      var l = JSON.parse(localStorage.getItem('act-cotizacion') || '[]'), n = 0;
+      for (var i = 0; i < l.length; i++) {
+        // Mismos renglones que acepta CotizacionService.validar()
+        var a = l[i], c = a && a.cantidad, ok = a && typeof c == 'number';
+        ['id', 'marca', 'modelo', 'descripcion', 'imagen'].forEach(function (k) { ok = ok && typeof a[k] == 'string'; });
+        if (ok) n += Math.min(999, Math.max(1, Math.round(c) || 1));
+      }
+      if (n) {
+        document.documentElement.setAttribute('data-cotizacion', '');
+        document.documentElement.style.setProperty('--act-cotizacion', '"' + (n > 99 ? '99+' : n) + '"');
+      }
+    } catch (e) {}
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">

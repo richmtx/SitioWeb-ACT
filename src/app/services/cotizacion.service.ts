@@ -32,11 +32,14 @@ export class CotizacionService {
   private readonly _articulos = signal<ArticuloCotizacion[]>([]);
   /** Hasta leer lo guardado no se escribe, para no pisarlo con la lista vacía */
   private cargado = false;
+  private readonly _listo = signal(false);
 
   readonly articulos = this._articulos.asReadonly();
   readonly totalArticulos = computed(() =>
     this._articulos().reduce((suma, a) => suma + a.cantidad, 0));
   readonly vacio = computed(() => this._articulos().length === 0);
+  /** true en cuanto se leyó localStorage: antes, la lista vacía no significa nada */
+  readonly listo = this._listo.asReadonly();
 
   constructor() {
     afterNextRender(() => this.cargar());
@@ -95,6 +98,7 @@ export class CotizacionService {
       ]);
     }
     if (enMemoria.length) this.guardar();
+    this._listo.set(true);
   }
 
   private guardar(): void {

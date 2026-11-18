@@ -105,3 +105,18 @@ img {
 button {
     font: inherit;
 }
+
+/* Hueco de la pastilla de cotización antes de hidratar (ver index.html).
+   Mismas medidas que pastilla.component.css; invisible a propósito. */
+html[data-cotizacion] .nav__cta::after {
+    content: var(--act-cotizacion);
+    box-sizing: border-box;
+    min-width: 22px;
+    height: 22px;
+    margin-left: 10px;
+    padding: 0 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    visibility: hidden;
+}

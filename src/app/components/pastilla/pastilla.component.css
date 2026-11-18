@@ -1,0 +1,63 @@
+/* Marino sobre el ámbar del botón: no mete un color nuevo y el blanco
+   sobre marino da 19:1. Las mismas medidas se reservan antes de hidratar
+   en styles.css (html[data-cotizacion]): si cambian aquí, cambian allá. */
+:host {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 22px;
+    height: 22px;
+    margin-left: 10px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--act-marino);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Punto de aviso en la hamburguesa; el anillo marino lo despega de las líneas.
+   Sin top/right: se queda en su posición estática (esquina del área de contenido
+   del botón) y se acomoda con márgenes. Así el botón no necesita position:
+   relative y el CSS del navbar no crece. */
+:host(.pastilla--punto) {
+    position: absolute;
+    margin: -7px 0 0 21px;
+    min-width: 0;
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    background: var(--act-ambar);
+    box-shadow: 0 0 0 2px var(--act-marino);
+}
+
+:host(.pastilla--entra) {
+    animation: pastilla-entra 160ms ease-out;
+}
+
+:host(.pastilla--pulso) {
+    animation: pastilla-pulso 220ms ease-out;
+}
+
+@keyframes pastilla-entra {
+    from {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+}
+
+@keyframes pastilla-pulso {
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :host(.pastilla--entra),
+    :host(.pastilla--pulso) {
+        animation: none;
+    }
+}
