@@ -1,0 +1,19 @@
+<section aria-labelledby="especificaciones-titulo">
+  <h2 id="especificaciones-titulo" class="titulo">Especificaciones</h2>
+
+  <div class="reticula">
+    @for (g of grupos(); track g.titulo) {
+      <div class="grupo" [class.grupo--completo]="g.anchoCompleto">
+        <h3 class="grupo__titulo">{{ g.titulo }}</h3>
+        <dl class="lista">
+          @for (f of g.filas; track f.etiqueta) {
+            <div class="fila">
+              <dt>{{ f.etiqueta }}</dt>
+              <dd>{{ f.valor }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+    }
+  </div>
+</section>

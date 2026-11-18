@@ -77,6 +77,28 @@
     color: var(--act-gris-fuerte);
 }
 
+/* Negro como los demás enlaces del sitio; 44px de alto para el toque */
+.tarjeta__detalle {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: -12px 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--act-negro);
+    text-decoration: none;
+}
+
+.tarjeta__detalle:hover {
+    text-decoration: underline;
+}
+
+.tarjeta__detalle:focus-visible {
+    outline: 2px solid var(--act-marino);
+    outline-offset: 2px;
+}
+
 /* Pizarra sobre ámbar 7.2:1 (hover ámbar-600 5.6:1); agregado: pizarra/blanco 12.3:1 */
 .tarjeta__boton {
     margin-top: auto;

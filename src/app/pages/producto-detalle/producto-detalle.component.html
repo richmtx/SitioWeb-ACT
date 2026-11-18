@@ -1,0 +1,32 @@
+@let p = producto();
+<!-- Regla de costura: todo en --act-superficie, igual que el footer -->
+<div class="detalle">
+  <nav class="migas" aria-label="Ruta de navegación">
+    <ol>
+      <li><a routerLink="/productos">Productos</a></li>
+      <li><a routerLink="/productos" [queryParams]="{ categoria: p.categoria }">{{ p.categoria }}</a></li>
+      <li><span aria-current="page">{{ p.modelo }}</span></li>
+    </ol>
+  </nav>
+
+  <div class="superior">
+    <app-detalle-galeria [imagenes]="p.imagenes ?? []" [nombre]="p.marca + ' ' + p.modelo" />
+    <app-detalle-cabecera [producto]="p" [color]="color()" />
+  </div>
+
+  @if (p.descripcionLarga) {
+    <app-detalle-descripcion [texto]="p.descripcionLarga" />
+  }
+  @if (p.tablaModelos) {
+    <app-detalle-modelos [tabla]="p.tablaModelos" />
+  }
+  @if (p.especificaciones?.length) {
+    <app-detalle-especificaciones [grupos]="p.especificaciones!" />
+  }
+</div>
+
+<app-caja-cierre titulo="¿Necesita ayuda para escoger la potencia?" />
+
+<div class="volver">
+  <a routerLink="/productos"><span aria-hidden="true">←</span> Volver al catálogo</a>
+</div>

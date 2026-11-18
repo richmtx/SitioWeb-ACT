@@ -6,6 +6,10 @@ import { ProductosComponent } from './pages/productos/productos.component';
 import { ContactoComponent } from './pages/contacto/contacto.component';
 import { CotizacionComponent } from './pages/cotizacion/cotizacion.component';
 import { NoEncontradoComponent } from './pages/no-encontrado/no-encontrado.component';
+import { ProductoDetalleComponent } from './pages/producto-detalle/producto-detalle.component';
+import {
+    descripcionProductoResolver, productoResolver, tituloProductoResolver
+} from './pages/producto-detalle/producto.resolver';
 
 // title y data.descripcion los aplica TituloStrategy (core/titulo.strategy.ts)
 export const routes: Routes = [
@@ -40,6 +44,13 @@ export const routes: Routes = [
         data: {
             descripcion: 'Transmisores, mezcladoras, micrófonos, cables y equipo de streaming de las marcas que maneja ACT. Arme su solicitud y le enviamos la cotización.'
         }
+    },
+    {
+        // Un HTML por producto: los slug los da app.routes.server.ts
+        path: 'productos/:slug',
+        component: ProductoDetalleComponent,
+        title: tituloProductoResolver,
+        resolve: { producto: productoResolver, descripcion: descripcionProductoResolver }
     },
     {
         path: 'contacto',

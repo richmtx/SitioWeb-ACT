@@ -1,0 +1,80 @@
+:host {
+    display: block;
+}
+
+.titulo {
+    font-size: clamp(24px, 2.4vw, 30px);
+    letter-spacing: -0.02em;
+    color: var(--act-negro);
+}
+
+.reticula {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.grupo {
+    padding: 24px 28px 8px;
+    border: 1px solid var(--act-borde);
+    border-radius: 16px;
+}
+
+.grupo--completo {
+    grid-column: 1 / -1;
+}
+
+/* Gris fuerte sobre blanco: 7.56:1 */
+.grupo__titulo {
+    font-size: 12.5px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--act-gris-fuerte);
+}
+
+.lista {
+    margin: 12px 0 0;
+}
+
+.fila {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.fila + .fila {
+    border-top: 1px solid var(--act-borde);
+}
+
+/* Pizarra 12.3:1; carbón 11.6:1 */
+dt {
+    font-weight: 600;
+    color: var(--act-pizarra);
+}
+
+dd {
+    margin: 0;
+    color: var(--act-carbon);
+}
+
+@media (max-width: 899px) {
+    .reticula {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* En teléfono 150px dejan el valor muy angosto: la etiqueta va encima */
+@media (max-width: 479px) {
+    .grupo {
+        padding: 20px 20px 6px;
+    }
+
+    .fila {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+    }
+}

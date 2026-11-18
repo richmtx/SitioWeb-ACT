@@ -1,0 +1,124 @@
+:host {
+    display: block;
+}
+
+.oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Decorativa: la categoría ya va en las migas */
+.franja {
+    display: block;
+    width: 56px;
+    height: 6px;
+    border-radius: 3px;
+}
+
+/* Gris sobre blanco: 4.83:1 */
+.marca {
+    margin: 20px 0 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--act-gris);
+}
+
+.modelo {
+    margin-top: 8px;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    color: var(--act-negro);
+}
+
+/* Gris fuerte sobre blanco: 7.56:1 */
+.desc {
+    margin: 16px 0 0;
+    font-size: 17px;
+    color: var(--act-gris-fuerte);
+}
+
+.datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Pizarra sobre fondo: 11.2:1 */
+.dato {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--act-fondo);
+    color: var(--act-pizarra);
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Pizarra sobre ámbar 7.2:1 (hover ámbar-600 5.6:1); agregado: pizarra/blanco 12.3:1 */
+.boton {
+    width: 100%;
+    max-width: 360px;
+    height: 52px;
+    margin-top: 32px;
+    border: 2px solid var(--act-ambar);
+    border-radius: 8px;
+    background: var(--act-ambar);
+    color: var(--act-pizarra);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease;
+}
+
+.boton:hover {
+    background: var(--act-ambar-600);
+    border-color: var(--act-ambar-600);
+}
+
+.boton--agregado {
+    background: var(--act-superficie);
+}
+
+.boton--agregado:hover {
+    background: var(--act-ambar-050);
+    border-color: var(--act-ambar);
+}
+
+/* El ámbar da 1.7:1 sobre blanco: el anillo es marino */
+.boton:focus-visible {
+    outline: 2px solid var(--act-marino);
+    outline-offset: 2px;
+}
+
+.apoyo {
+    max-width: 360px;
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--act-gris-fuerte);
+}
+
+@media (max-width: 899px) {
+    .boton,
+    .apoyo {
+        max-width: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .boton {
+        transition: none;
+    }
+}

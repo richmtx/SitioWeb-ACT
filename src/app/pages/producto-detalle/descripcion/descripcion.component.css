@@ -1,0 +1,24 @@
+:host {
+    display: block;
+}
+
+.titulo {
+    font-size: clamp(24px, 2.4vw, 30px);
+    letter-spacing: -0.02em;
+    color: var(--act-negro);
+}
+
+/* Carbón sobre blanco: 11.6:1. 78ch: renglón cómodo de leer */
+.parrafo {
+    max-width: 78ch;
+    margin: 16px 0 0;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--act-carbon);
+}
+
+@media (max-width: 767px) {
+    .parrafo {
+        font-size: 16px;
+    }
+}

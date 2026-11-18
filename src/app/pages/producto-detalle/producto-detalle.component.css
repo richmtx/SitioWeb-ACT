@@ -1,0 +1,114 @@
+:host {
+    display: block;
+    padding-bottom: 64px;
+}
+
+.detalle,
+.volver {
+    max-width: calc(var(--act-contenedor) + 48px);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.detalle {
+    padding-bottom: 80px;
+}
+
+/* ═══ Migas: gris fuerte sobre blanco 7.56:1 ═══ */
+.migas ol {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 24px 0 32px;
+    list-style: none;
+    font-size: 14px;
+    color: var(--act-gris-fuerte);
+}
+
+.migas li + li::before {
+    content: "›";
+    margin: 0 10px;
+    color: var(--act-gris);
+}
+
+/* Padding vertical: área de toque de 44px sin mover el renglón */
+.migas a {
+    display: inline-block;
+    padding: 12px 0;
+    margin: -12px 0;
+    color: var(--act-gris-fuerte);
+}
+
+.migas a:hover {
+    color: var(--act-negro);
+}
+
+.migas [aria-current] {
+    font-weight: 600;
+    color: var(--act-negro);
+}
+
+/* ═══ Galería y datos: 620px y el resto ═══ */
+.superior {
+    display: grid;
+    grid-template-columns: minmax(0, 620px) minmax(320px, 1fr);
+    gap: 48px;
+    align-items: start;
+}
+
+/* Descripción, modelos y especificaciones: mismo aire entre secciones */
+.superior ~ * {
+    margin-top: 80px;
+}
+
+/* ═══ Volver ═══ */
+.volver {
+    padding-top: 40px;
+}
+
+.volver a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--act-negro);
+    text-decoration: none;
+}
+
+.volver a:hover {
+    text-decoration: underline;
+}
+
+.migas a:focus-visible,
+.volver a:focus-visible {
+    outline: 2px solid var(--act-marino);
+    outline-offset: 2px;
+}
+
+@media (max-width: 899px) {
+    .superior {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+}
+
+@media (max-width: 767px) {
+    .detalle,
+    .volver {
+        padding: 0 16px;
+    }
+
+    .detalle {
+        padding-bottom: 64px;
+    }
+
+    .superior ~ * {
+        margin-top: 64px;
+    }
+
+    .volver {
+        padding-top: 32px;
+    }
+}

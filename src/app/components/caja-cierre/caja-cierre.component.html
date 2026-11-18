@@ -1,0 +1,11 @@
+<section class="cierre" aria-labelledby="cierre-titulo">
+  <div class="cierre__caja">
+    <div>
+      <h2 id="cierre-titulo" class="cierre__titulo">{{ titulo() }}</h2>
+      @if (texto()) {
+        <p class="cierre__parrafo">{{ texto() }}</p>
+      }
+    </div>
+    <a class="cierre__boton" routerLink="/cotizacion">Pedir cotización</a>
+  </div>
+</section>

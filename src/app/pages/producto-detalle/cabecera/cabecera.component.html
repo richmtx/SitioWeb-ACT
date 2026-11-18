@@ -1,0 +1,26 @@
+@let p = producto();
+<span class="franja" [style.background]="color()"></span>
+<p class="marca">{{ p.marca }}</p>
+<h1 class="modelo">{{ p.modelo }}</h1>
+<p class="desc">{{ p.descripcion }}</p>
+
+@if (p.datosClave?.length) {
+  <ul class="datos" aria-label="Datos clave">
+    @for (d of p.datosClave; track d) {
+      <li class="dato">{{ d }}</li>
+    }
+  </ul>
+}
+
+<button class="boton" type="button" [class.boton--agregado]="agregado()" (click)="alternar()">
+  @if (agregado()) {
+    Agregado <span aria-hidden="true">✓</span>
+    <span class="oculto">. Pulse para quitarlo.</span>
+  } @else {
+    Agregar a cotización
+  }
+</button>
+<p class="apoyo">Se suma a su solicitud. Un ingeniero le responde con la cotización y el tiempo de entrega.</p>
+
+<!-- Siempre en el DOM: si aparece junto con el texto, algunos lectores no la anuncian -->
+<p class="oculto" aria-live="polite">{{ anuncio() }}</p>

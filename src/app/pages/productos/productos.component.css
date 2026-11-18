@@ -2,6 +2,14 @@
     display: block;
 }
 
+/* El padding inferior era de la caja de ayuda; ahora es compartida y lo pone la página */
 .productos {
+    padding-bottom: 96px;
     background: var(--act-superficie);
+}
+
+@media (max-width: 767px) {
+    .productos {
+        padding-bottom: 64px;
+    }
 }
