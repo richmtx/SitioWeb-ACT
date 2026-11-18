@@ -1,9 +1,9 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { CajaCierreComponent } from '../../components/caja-cierre/caja-cierre.component';
-import { COLOR_CATEGORIA, Producto } from '../../models/producto';
+import { Producto } from '../../models/producto';
 import { DetalleCabeceraComponent } from './cabecera/cabecera.component';
 import { DetalleDescripcionComponent } from './descripcion/descripcion.component';
 import { DetalleEspecificacionesComponent } from './especificaciones/especificaciones.component';
@@ -25,6 +25,4 @@ export class ProductoDetalleComponent {
   protected readonly producto = toSignal(
     inject(ActivatedRoute).data.pipe(map(d => d['producto'] as Producto)),
     { requireSync: true });
-
-  protected readonly color = computed(() => COLOR_CATEGORIA[this.producto().categoria]);
 }

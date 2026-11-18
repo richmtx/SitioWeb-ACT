@@ -11,8 +11,6 @@ export class DetalleCabeceraComponent {
   private readonly cotizacion = inject(CotizacionService);
 
   readonly producto = input.required<Producto>();
-  /** Token SMPTE de la categoría */
-  readonly color = input.required<string>();
 
   protected readonly agregado = computed(() =>
     this.cotizacion.articulos().some(a => a.id === this.producto().id));

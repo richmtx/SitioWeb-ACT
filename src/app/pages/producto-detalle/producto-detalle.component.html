@@ -11,7 +11,7 @@
 
   <div class="superior">
     <app-detalle-galeria [imagenes]="p.imagenes ?? []" [nombre]="p.marca + ' ' + p.modelo" />
-    <app-detalle-cabecera [producto]="p" [color]="color()" />
+    <app-detalle-cabecera [producto]="p" />
   </div>
 
   @if (p.descripcionLarga) {
