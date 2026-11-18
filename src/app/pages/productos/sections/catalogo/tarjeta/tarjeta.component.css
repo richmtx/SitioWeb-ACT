@@ -25,16 +25,28 @@
 }
 
 .tarjeta__foto {
+    position: relative;
+    flex-shrink: 0;
     aspect-ratio: 4 / 3;
+    overflow: hidden;
     background: var(--act-fondo-suave);
     display: grid;
     place-items: center;
 }
 
+/* Fuera del flujo: ninguna foto, vertical u horizontal, estira la caja 4:3.
+   contain y no cover: un equipo recortado no se puede identificar.
+   multiply: el fondo blanco de las fotos toma el fondo-suave de la caja,
+   así con foto y sin foto se ven de la misma familia */
 .tarjeta__foto img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    box-sizing: border-box;
+    padding: 12px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
 }
 
 /* Gris sobre fondo-suave: 4.55:1 */

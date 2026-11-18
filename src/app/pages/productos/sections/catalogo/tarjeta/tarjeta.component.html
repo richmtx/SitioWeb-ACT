@@ -1,9 +1,10 @@
 @let p = producto();
 <article class="tarjeta">
+  @let foto = p.imagenes?.[0];
   <div class="tarjeta__foto">
-    @if (p.imagen) {
-      <!-- Decorativa: la marca y el modelo van en texto debajo -->
-      <img [src]="p.imagen" alt="" width="400" height="300" loading="lazy" decoding="async">
+    @if (foto) {
+      <img [src]="foto" [alt]="p.marca + ' ' + p.modelo"
+           width="400" height="300" loading="lazy" decoding="async">
     } @else {
       <span class="tarjeta__marcador" aria-hidden="true">Fotografía</span>
     }

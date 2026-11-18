@@ -26,8 +26,9 @@ export interface Producto {
   categoria: Categoria;
   modelo: string;
   descripcion: string;
-  /** Ruta de la foto; vacía mientras no haya fotos de producto */
-  imagen: string;
+  /** Rutas de las fotos; la primera es la principal (tarjeta del catálogo, galería y solicitud).
+      Vacío o ausente: la tarjeta muestra el marcador gris */
+  imagenes?: string[];
 
   // ── Página de detalle: opcionales ──
   /** Párrafos separados por una línea en blanco. Sin ella no hay página de detalle */
@@ -36,8 +37,6 @@ export interface Producto {
   ficha?: string;
   /** Las fichas grises junto al título */
   datosClave?: string[];
-  /** Rutas; la primera es la principal */
-  imagenes?: string[];
   tablaModelos?: TablaModelos;
   especificaciones?: GrupoEspec[];
 }

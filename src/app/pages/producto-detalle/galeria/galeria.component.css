@@ -4,6 +4,7 @@
 
 /* Mismo marcador que las tarjetas del catálogo */
 .principal {
+    position: relative;
     aspect-ratio: 4 / 3;
     border: 1px solid var(--act-borde);
     border-radius: 20px;
@@ -13,11 +14,27 @@
     place-items: center;
 }
 
+/* Fuera del flujo: ninguna foto, vertical u horizontal, cambia la caja.
+   contain y no cover: un equipo recortado no se puede identificar.
+   multiply: el fondo blanco de las fotos toma el fondo-suave de la caja */
 .principal img,
 .miniatura img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    box-sizing: border-box;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+.principal img {
+    padding: 12px;
+}
+
+/* La miniatura mide ~70px en móvil: 12px dejarían el equipo diminuto */
+.miniatura img {
+    padding: 6px;
 }
 
 /* Gris sobre fondo-suave: 4.55:1 */
@@ -39,6 +56,7 @@
 
 /* El borde de 1px pasa a 2px marino; el padding compensa para no mover la imagen */
 .miniatura {
+    position: relative;
     display: block;
     width: 100%;
     aspect-ratio: 1;

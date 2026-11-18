@@ -29,7 +29,7 @@ export class DetalleCabeceraComponent {
     } else {
       this.cotizacion.agregar({
         id: p.id, marca: p.marca, modelo: p.modelo,
-        descripcion: p.descripcion, imagen: p.imagenes?.[0] ?? p.imagen
+        descripcion: p.descripcion, imagen: p.imagenes?.[0] ?? ''
       });
       const total = this.cotizacion.totalArticulos();
       this.anunciar(`${p.marca} ${p.modelo} se agregó a su solicitud. ` +

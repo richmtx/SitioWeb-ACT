@@ -9,9 +9,8 @@ export const PRODUCTOS: Producto[] = [
     modelo: 'Transmisor FM serie RUS',
     descripcion: 'Transmisor de FM de alta potencia con módulos autocombinados de 2,2 kW. ' +
       'Disponible de 6 a 30 kW y ampliable sin reemplazar el equipo.',
-    imagen: '',
     datosClave: ['6 a 30 kW', '87,5 – 108,1 MHz', 'Rack de 41 UR', 'Telemetría incluida', 'Respaldo en 48 V CC'],
-    imagenes: [],
+    imagenes: ['/img/productos/transmisor-fm-serie-rus.webp'],
     descripcionLarga:
       'La serie RUS se arma con módulos de 2,2 kW llamados Blades, que se combinan entre sí dentro del ' +
       'mismo rack sin combinadores externos. Para subir de potencia se agregan Blades: no hay que cambiar ' +
@@ -96,10 +95,9 @@ export const PRODUCTOS: Producto[] = [
     modelo: 'Excitador y transmisor FM serie XT',
     descripcion: 'Excitador y transmisor de FM en gabinete de dos unidades de rack. ' +
       'Cinco potencias de 350 W a 2,5 kW sobre el mismo chasis.',
-    imagen: '',
     ficha: '/fichas/serie-xt.pdf',
     datosClave: ['350 W a 2,5 kW', '2 unidades de rack', '17 kg', 'Telemetría incluida', 'Respaldo en 48 V CC'],
-    imagenes: [],
+    imagenes: ['/img/productos/transmisor-fm-serie-xt.webp'],
     descripcionLarga:
       'Los cinco modelos comparten el mismo gabinete de dos unidades de rack y las mismas tarjetas: ' +
       'modulador, generador estéreo, codificador RDS y control son idénticos en toda la serie. Entre un ' +
@@ -186,7 +184,6 @@ export const PRODUCTOS: Producto[] = [
     modelo: 'Transmisor FM línea EX',
     descripcion: 'Transmisor de FM de 300 a 3.000 W en dos unidades de rack, ' +
       'con procesador de audio y codificador estéreo integrados.',
-    imagen: '',
     ficha: '/fichas/linea-ex.pdf',
     datosClave: ['300 W a 3 kW', '2 unidades de rack', 'Desde 14,1 kg', 'Procesador de audio integrado'],
     imagenes: [],
@@ -270,7 +267,6 @@ export const PRODUCTOS: Producto[] = [
     modelo: 'Transmisor FM EX25 Radcom',
     descripcion: 'Transmisor de FM de 25 watts para radio comunitaria, en una unidad de rack, ' +
       'con procesador de audio y codificador estéreo integrados.',
-    imagen: '',
     ficha: '/fichas/ex25-radcom.pdf',
     datosClave: ['25 W', '1 unidad de rack', '4,1 kg', '110 o 220 V', 'Procesador de audio integrado'],
     imagenes: [],
@@ -343,8 +339,7 @@ export const PRODUCTOS: Producto[] = [
     marca: 'Shure',
     categoria: 'Micrófonos y soportes',
     modelo: 'BLX24R/SM58',
-    descripcion: 'Sistema de micrófono inalámbrico de mano para eventos y producción. Banda J11, 596–616 MHz.',
-    imagen: ''
+    descripcion: 'Sistema de micrófono inalámbrico de mano para eventos y producción. Banda J11, 596–616 MHz.'
   },
   {
     id: 'shure-55sh-series-ii',
@@ -352,8 +347,7 @@ export const PRODUCTOS: Producto[] = [
     marca: 'Shure',
     categoria: 'Micrófonos y soportes',
     modelo: '55SH Series II',
-    descripcion: 'Micrófono vocal clásico, diseñado para estudio de grabación.',
-    imagen: ''
+    descripcion: 'Micrófono vocal clásico, diseñado para estudio de grabación.'
   },
   {
     id: 'dbx-286s',
@@ -361,8 +355,7 @@ export const PRODUCTOS: Producto[] = [
     marca: 'dbx',
     categoria: 'Audio profesional',
     modelo: '286s',
-    descripcion: 'Preamplificador de micrófono de calidad de estudio con cuatro procesadores.',
-    imagen: ''
+    descripcion: 'Preamplificador de micrófono de calidad de estudio con cuatro procesadores.'
   },
   {
     id: 'mackie-mix-12-fx',
@@ -370,8 +363,7 @@ export const PRODUCTOS: Producto[] = [
     marca: 'Mackie',
     categoria: 'Audio profesional',
     modelo: 'Mix 12 FX',
-    descripcion: 'Mezcladora de 12 canales con efectos, cuatro entradas de micrófono y ecualizador de tres bandas.',
-    imagen: ''
+    descripcion: 'Mezcladora de 12 canales con efectos, cuatro entradas de micrófono y ecualizador de tres bandas.'
   },
   {
     id: 'belden-cable-y-conectores',
@@ -379,7 +371,6 @@ export const PRODUCTOS: Producto[] = [
     marca: 'Belden',
     categoria: 'Cables y conectores',
     modelo: 'Cable y conectores',
-    descripcion: 'Cable y conectores profesionales para instalación de estudio y transmisión.',
-    imagen: ''
+    descripcion: 'Cable y conectores profesionales para instalación de estudio y transmisión.'
   }
 ];
