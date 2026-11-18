@@ -3,10 +3,12 @@ import { ActivatedRouteSnapshot, RedirectCommand, ResolveFn, Router } from '@ang
 import { PRODUCTOS } from '../../data/productos.data';
 import { Producto } from '../../models/producto';
 
+/* Igual que app.routes.server.ts: sin descripción larga no hay detalle, tampoco
+   navegando dentro de la app */
 const buscar = (ruta: ActivatedRouteSnapshot): Producto | undefined =>
-  PRODUCTOS.find(p => p.slug === ruta.paramMap.get('slug'));
+  PRODUCTOS.find(p => p.descripcionLarga && p.slug === ruta.paramMap.get('slug'));
 
-/** Slug inexistente: se muestra la 404 sin cambiar la dirección de la barra */
+/** Slug inexistente o sin detalle: se muestra la 404 sin cambiar la dirección de la barra */
 export const productoResolver: ResolveFn<Producto | RedirectCommand> = ruta => {
   const producto = buscar(ruta);
   if (producto) return producto;

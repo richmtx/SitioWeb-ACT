@@ -28,12 +28,12 @@ export interface Producto {
   descripcion: string;
   /** Ruta de la foto; vacía mientras no haya fotos de producto */
   imagen: string;
-  /** true = producto de relleno, no está en el catálogo de ACT */
-  ficticio: boolean;
 
-  // ── Página de detalle: opcionales, los de relleno no los tienen ──
-  /** Párrafos separados por una línea en blanco */
+  // ── Página de detalle: opcionales ──
+  /** Párrafos separados por una línea en blanco. Sin ella no hay página de detalle */
   descripcionLarga?: string;
+  /** Ruta del PDF cuando la serie tiene una sola ficha; si viene, las filas de la tabla no llevan ficha */
+  ficha?: string;
   /** Las fichas grises junto al título */
   datosClave?: string[];
   /** Rutas; la primera es la principal */
@@ -43,7 +43,7 @@ export interface Producto {
 }
 
 export interface TablaModelos {
-  /** Encabezados, sin contar "Modelo" ni "Ficha técnica" */
+  /** Encabezados, sin contar "Modelo" ni "Ficha técnica" (esa aparece sola si alguna fila trae ficha) */
   columnas: string[];
   filas: FilaModelo[];
 }

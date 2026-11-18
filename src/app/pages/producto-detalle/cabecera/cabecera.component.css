@@ -66,6 +66,43 @@
     font-variant-numeric: tabular-nums;
 }
 
+/* Secundaria, de contorno: marino sobre blanco 19.3:1, sobre marino-050 17.1:1.
+   flex para que quede en su propio renglón debajo de las fichas */
+.ficha {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    min-height: 44px;
+    margin-top: 24px;
+    padding: 10px 18px;
+    border: 2px solid var(--act-marino);
+    border-radius: 8px;
+    color: var(--act-marino);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 150ms ease;
+}
+
+.ficha svg {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ficha:hover {
+    background: var(--act-marino-050);
+}
+
+.ficha:focus-visible {
+    outline: 2px solid var(--act-marino);
+    outline-offset: 2px;
+}
+
 /* Pizarra sobre ámbar 7.2:1 (hover ámbar-600 5.6:1); agregado: pizarra/blanco 12.3:1 */
 .boton {
     width: 100%;
@@ -118,7 +155,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .boton {
+    .boton,
+    .ficha {
         transition: none;
     }
 }

@@ -12,7 +12,9 @@
           @for (c of t.columnas; track c) {
             <th scope="col">{{ c }}</th>
           }
-          <th scope="col">Ficha técnica</th>
+          @if (conFicha()) {
+            <th scope="col">Ficha técnica</th>
+          }
         </tr>
       </thead>
       <tbody>
@@ -25,16 +27,18 @@
             @if (f.nota) {
               <td class="nota" [attr.colspan]="t.columnas.length - f.valores.length">{{ f.nota }}</td>
             }
-            <td>
-              @if (f.ficha) {
-                <a class="pdf" [href]="f.ficha" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-                    <path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/>
-                  </svg>
-                  <span class="oculto">Ficha técnica del {{ f.modelo }}, </span>PDF<span class="oculto">, se abre en otra pestaña</span>
-                </a>
-              }
-            </td>
+            @if (conFicha()) {
+              <td>
+                @if (f.ficha) {
+                  <a class="pdf" [href]="f.ficha" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                      <path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/>
+                    </svg>
+                    <span class="oculto">Ficha técnica del {{ f.modelo }}, </span>PDF<span class="oculto">, se abre en otra pestaña</span>
+                  </a>
+                }
+              </td>
+            }
           </tr>
         }
       </tbody>
