@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, output } from '@angular/core';
+import { ArticuloCotizacion } from '../../../../services/cotizacion.service';
 import { CotizacionListaComponent } from './lista/lista.component';
 import { CotizacionDatosComponent } from './datos/datos.component';
 
@@ -10,4 +11,7 @@ import { CotizacionDatosComponent } from './datos/datos.component';
   templateUrl: './solicitud.component.html',
   styleUrl: './solicitud.component.css'
 })
-export class CotizacionSolicitudComponent { }
+export class CotizacionSolicitudComponent {
+  /** Pasa a la página el aviso del formulario: la confirmación ocupa la página entera */
+  readonly enviada = output<readonly ArticuloCotizacion[]>();
+}

@@ -1,0 +1,40 @@
+<section class="confirmacion" aria-labelledby="confirmacion-titulo">
+  <div class="confirmacion__tarjeta">
+    <!-- Es el <h1>: el encabezado de la página se va junto con el formulario -->
+    <div class="confirmacion__aviso" role="status" tabindex="-1" #aviso>
+      <svg class="confirmacion__icono" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m7.5 12.5 3 3 6-6.5" />
+      </svg>
+      <h1 id="confirmacion-titulo" class="confirmacion__titulo">Recibimos su solicitud.</h1>
+      <p class="confirmacion__texto">Un ingeniero le responde con la cotización y el tiempo de entrega.</p>
+    </div>
+
+    @if (equipos().length) {
+      <div class="resumen">
+        <h2 class="resumen__titulo">Equipos solicitados</h2>
+        <ul class="resumen__items">
+          @for (a of equipos(); track a.id) {
+            <li class="art">
+              <div class="art__img">
+                <!-- Decorativa: la marca y el modelo van en texto al lado -->
+                @if (a.imagen) {
+                  <img [src]="a.imagen" alt="" width="64" height="64" loading="lazy">
+                }
+              </div>
+              <div class="art__info">
+                <p class="art__marca">{{ a.marca }}</p>
+                <h3 class="art__modelo">{{ a.modelo }}</h3>
+                <p class="art__desc">{{ a.descripcion }}</p>
+              </div>
+              <p class="art__cantidad">Cantidad: <strong>{{ a.cantidad }}</strong></p>
+            </li>
+          }
+        </ul>
+        <p class="resumen__total">Total de equipos <strong>{{ total() }}</strong></p>
+      </div>
+    }
+
+    <a class="confirmacion__boton" routerLink="/productos">Volver al catálogo</a>
+  </div>
+</section>

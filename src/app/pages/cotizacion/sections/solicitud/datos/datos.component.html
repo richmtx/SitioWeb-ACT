@@ -1,35 +1,81 @@
 <section class="datos" aria-labelledby="datos-titulo">
   <h2 id="datos-titulo" class="datos__titulo">Sus datos</h2>
-  <p class="datos__texto">Con esto le respondemos. Todos los campos son obligatorios salvo el mensaje.</p>
+  <!-- Sin «salvo el mensaje»: el mensaje es obligatorio cuando no hay equipos -->
+  <p class="datos__texto">Con esto le respondemos. Los campos con <span class="campo__req">*</span> son obligatorios.</p>
 
-  <!-- ngNativeValidate: sin él, FormsModule pone novalidate y `required` no frenaría el envío -->
-  <form class="datos__form" (ngSubmit)="enviar()" ngNativeValidate>
+  <!-- Solo el error: el éxito lo muestra la página entera (sections/confirmacion) -->
+  <app-aviso-envio [estado]="estado()" que="solicitud" (reintentar)="enviar()" />
+
+  <form class="datos__form" [formGroup]="form" (ngSubmit)="enviar()"
+        [attr.aria-busy]="estado() === 'enviando'">
     <div class="campo">
       <label class="campo__etiqueta" for="cot-nombre">Nombre <span class="campo__req" aria-hidden="true">*</span></label>
-      <input class="campo__control" id="cot-nombre" name="nombre" type="text" autocomplete="name" required>
+      <input class="campo__control" id="cot-nombre" formControlName="nombre" type="text" autocomplete="name"
+             aria-required="true" [attr.aria-invalid]="error('nombre') ? true : null"
+             [attr.aria-describedby]="error('nombre') ? 'cot-nombre-error' : null">
+      @if (error('nombre'); as e) { <p class="campo__error" id="cot-nombre-error">{{ e }}</p> }
     </div>
     <div class="campo">
       <label class="campo__etiqueta" for="cot-empresa">Empresa o estación <span class="campo__req" aria-hidden="true">*</span></label>
-      <input class="campo__control" id="cot-empresa" name="empresa" type="text" autocomplete="organization" required>
+      <input class="campo__control" id="cot-empresa" formControlName="empresa" type="text" autocomplete="organization"
+             aria-required="true" [attr.aria-invalid]="error('empresa') ? true : null"
+             [attr.aria-describedby]="error('empresa') ? 'cot-empresa-error' : null">
+      @if (error('empresa'); as e) { <p class="campo__error" id="cot-empresa-error">{{ e }}</p> }
     </div>
     <div class="campo">
       <label class="campo__etiqueta" for="cot-correo">Correo electrónico <span class="campo__req" aria-hidden="true">*</span></label>
-      <input class="campo__control" id="cot-correo" name="correo" type="email" autocomplete="email" required>
+      <input class="campo__control" id="cot-correo" formControlName="correo" type="email" autocomplete="email"
+             aria-required="true" [attr.aria-invalid]="error('correo') ? true : null"
+             [attr.aria-describedby]="error('correo') ? 'cot-correo-error' : null">
+      @if (error('correo'); as e) { <p class="campo__error" id="cot-correo-error">{{ e }}</p> }
     </div>
     <div class="campo">
       <label class="campo__etiqueta" for="cot-celular">Celular <span class="campo__req" aria-hidden="true">*</span></label>
-      <input class="campo__control" id="cot-celular" name="celular" type="tel" autocomplete="tel" required>
+      <input class="campo__control" id="cot-celular" formControlName="celular" type="tel" autocomplete="tel"
+             aria-required="true" [attr.aria-invalid]="error('celular') ? true : null"
+             [attr.aria-describedby]="error('celular') ? 'cot-celular-error' : null">
+      @if (error('celular'); as e) { <p class="campo__error" id="cot-celular-error">{{ e }}</p> }
     </div>
     <div class="campo">
       <label class="campo__etiqueta" for="cot-ciudad">Ciudad y estado <span class="campo__req" aria-hidden="true">*</span></label>
-      <input class="campo__control" id="cot-ciudad" name="ciudad" type="text" autocomplete="address-level2" required>
+      <input class="campo__control" id="cot-ciudad" formControlName="ciudad" type="text" autocomplete="address-level2"
+             aria-required="true" [attr.aria-invalid]="error('ciudad') ? true : null"
+             [attr.aria-describedby]="error('ciudad') ? 'cot-ciudad-error' : null">
+      @if (error('ciudad'); as e) { <p class="campo__error" id="cot-ciudad-error">{{ e }}</p> }
     </div>
     <div class="campo">
-      <label class="campo__etiqueta" for="cot-mensaje">Mensaje</label>
-      <textarea class="campo__control campo__control--area" id="cot-mensaje" name="mensaje" rows="4"></textarea>
+      <label class="campo__etiqueta" for="cot-mensaje">
+        Mensaje
+        @if (cotizacion.vacio()) {
+          <span class="campo__req" aria-hidden="true">*</span>
+        } @else {
+          <span class="campo__opcional">(opcional)</span>
+        }
+      </label>
+      <textarea class="campo__control campo__control--area" id="cot-mensaje" formControlName="mensaje" rows="4"
+                [attr.aria-required]="cotizacion.vacio()"
+                [attr.aria-invalid]="faltaQueCotizar() ? true : null"
+                [attr.aria-describedby]="faltaQueCotizar() ? 'cot-mensaje-error' : null"></textarea>
+      @if (faltaQueCotizar()) {
+        <p class="campo__error" id="cot-mensaje-error">
+          Agregue al menos un equipo desde el <a routerLink="/productos">catálogo</a> o descríbanos aquí lo que necesita.
+        </p>
+      }
     </div>
 
-    <button class="datos__boton" type="submit">Enviar solicitud</button>
+    <!-- Trampa para robots: fuera de la pantalla, sin teclado ni lector de pantalla.
+         aria-hidden va en el contenedor para esconder también la etiqueta -->
+    <div class="campo-trampa" aria-hidden="true">
+      <label for="cot-sitio-web">Sitio web</label>
+      <input id="cot-sitio-web" name="sitioWeb" formControlName="sitioWeb" type="text"
+             tabindex="-1" autocomplete="off">
+    </div>
+
+    <!-- aria-disabled y no disabled: un botón deshabilitado suelta el foco del teclado.
+         El doble envío lo frena enviar() -->
+    <button class="datos__boton" type="submit" [attr.aria-disabled]="estado() === 'enviando'">
+      {{ estado() === 'enviando' ? 'Enviando…' : 'Enviar solicitud' }}
+    </button>
   </form>
 
   <p class="datos__nota">No mostramos precios en el sitio. Le enviamos la cotización por correo.</p>

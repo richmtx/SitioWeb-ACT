@@ -1,6 +1,12 @@
 <!-- El <main> ya lo pone app.component; aquí solo va el contenedor de la página.
      Regla de costura: la última sección antes del footer va en --act-superficie. -->
 <div class="cotizacion">
-  <app-cotizacion-encabezado />
-  <app-cotizacion-solicitud />
+  <!-- Tras el envío, la confirmación reemplaza todo: el encabezado («Revise los equipos
+       que agregó…») y la lista ya vacía contradirían el «Recibimos su solicitud» -->
+  @if (enviados(); as equipos) {
+    <app-cotizacion-confirmacion [equipos]="equipos" />
+  } @else {
+    <app-cotizacion-encabezado />
+    <app-cotizacion-solicitud (enviada)="enviados.set($event)" />
+  }
 </div>

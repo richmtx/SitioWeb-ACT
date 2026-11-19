@@ -1,0 +1,112 @@
+:host {
+    display: block;
+}
+
+/* Vacía en reposo: no ocupa lugar. Se enfoca por código al aparecer el aviso */
+.aviso:focus-visible {
+    outline: 2px solid var(--act-marino);
+    outline-offset: 4px;
+    border-radius: 16px;
+}
+
+/* Caja blanca sobre las tarjetas marino-050 de los dos formularios */
+.aviso__caja {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--act-superficie);
+}
+
+.aviso__caja--error {
+    margin-bottom: 24px;
+    border-left: 4px solid var(--smpte-rojo);
+}
+
+/* Verde de estado sobre blanco: 5.1:1 */
+.aviso__icono {
+    width: 40px;
+    height: 40px;
+    fill: none;
+    stroke: var(--act-exito);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Negro sobre blanco: 21:1 */
+.aviso__titulo {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--act-negro);
+}
+
+/* Rojo sobre blanco: 6.8:1. No va solo en color: el texto dice que falló */
+.aviso__titulo--error {
+    font-size: 18px;
+    color: var(--smpte-rojo);
+}
+
+/* Gris fuerte sobre blanco: 7.6:1 */
+.aviso__texto,
+.aviso__datos {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--act-gris-fuerte);
+}
+
+.aviso__datos {
+    display: grid;
+    gap: 4px;
+    padding: 0;
+    list-style: none;
+}
+
+/* Enlace sobre blanco: 7.5:1 */
+.aviso__enlace {
+    color: var(--act-enlace);
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
+/* Mismo botón ámbar de los formularios. Pizarra sobre ámbar: 7.2:1; sobre ámbar-600: 5.6:1 */
+.aviso__boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin-top: 4px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--act-ambar);
+    color: var(--act-pizarra);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 150ms ease;
+}
+
+.aviso__boton:hover,
+.aviso__boton:focus-visible {
+    background: var(--act-ambar-600);
+}
+
+.aviso__boton:focus-visible,
+.aviso__enlace:focus-visible {
+    outline: 2px solid var(--act-marino);
+    outline-offset: 2px;
+}
+
+.aviso__boton[aria-disabled="true"] {
+    background: var(--act-ambar-600);
+    cursor: progress;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aviso__boton {
+        transition: none;
+    }
+}

@@ -1,45 +1,80 @@
 <section class="formulario" aria-labelledby="formulario-titulo">
   <div class="formulario__tarjeta">
     <div class="formulario__contenido">
-      <h2 id="formulario-titulo" class="formulario__titulo">Envíenos un mensaje.</h2>
-      <p class="formulario__texto">Díganos qué equipo o servicio necesita y uno de nuestros ingenieros le responde.</p>
+      @if (estado() !== 'exito') {
+        <h2 id="formulario-titulo" class="formulario__titulo">Envíenos un mensaje.</h2>
+        <p class="formulario__texto">Díganos qué equipo o servicio necesita y uno de nuestros ingenieros le responde.</p>
+      }
 
-      <!-- ngNativeValidate: sin él, FormsModule pone novalidate y `required` no frenaría el envío -->
-      <form class="formulario__form" (ngSubmit)="enviar()" ngNativeValidate>
-        <div class="formulario__fila">
-          <div class="formulario__campo">
-            <label class="formulario__etiqueta" for="contacto-nombre">Nombre <span aria-hidden="true">*</span></label>
-            <input class="formulario__control" id="contacto-nombre" name="nombre" type="text"
-                   autocomplete="name" placeholder="Ej. María López" required>
-          </div>
-          <div class="formulario__campo">
-            <label class="formulario__etiqueta" for="contacto-empresa">Empresa <span aria-hidden="true">*</span></label>
-            <input class="formulario__control" id="contacto-empresa" name="empresa" type="text"
-                   autocomplete="organization" placeholder="Ej. Televisora del Norte" required>
-          </div>
-        </div>
+      <app-aviso-envio [estado]="estado()" idTitulo="formulario-titulo"
+                       titulo="Recibimos su mensaje." texto="Le respondemos a la brevedad."
+                       que="mensaje" (reintentar)="enviar()" />
 
-        <div class="formulario__fila">
-          <div class="formulario__campo">
-            <label class="formulario__etiqueta" for="contacto-correo">Correo electrónico <span aria-hidden="true">*</span></label>
-            <input class="formulario__control" id="contacto-correo" name="correo" type="email"
-                   autocomplete="email" placeholder="nombre@empresa.com" required>
+      @if (estado() !== 'exito') {
+        <form class="formulario__form" [formGroup]="form" (ngSubmit)="enviar()"
+              [attr.aria-busy]="estado() === 'enviando'">
+          <div class="formulario__fila">
+            <div class="formulario__campo">
+              <label class="formulario__etiqueta" for="contacto-nombre">Nombre <span aria-hidden="true">*</span></label>
+              <input class="formulario__control" id="contacto-nombre" formControlName="nombre" type="text"
+                     autocomplete="name" placeholder="Ej. María López" aria-required="true"
+                     [attr.aria-invalid]="error('nombre') ? true : null"
+                     [attr.aria-describedby]="error('nombre') ? 'contacto-nombre-error' : null">
+              @if (error('nombre'); as e) { <p class="formulario__error" id="contacto-nombre-error">{{ e }}</p> }
+            </div>
+            <div class="formulario__campo">
+              <label class="formulario__etiqueta" for="contacto-empresa">Empresa <span aria-hidden="true">*</span></label>
+              <input class="formulario__control" id="contacto-empresa" formControlName="empresa" type="text"
+                     autocomplete="organization" placeholder="Ej. Televisora del Norte" aria-required="true"
+                     [attr.aria-invalid]="error('empresa') ? true : null"
+                     [attr.aria-describedby]="error('empresa') ? 'contacto-empresa-error' : null">
+              @if (error('empresa'); as e) { <p class="formulario__error" id="contacto-empresa-error">{{ e }}</p> }
+            </div>
           </div>
-          <div class="formulario__campo">
-            <label class="formulario__etiqueta" for="contacto-telefono">Teléfono <span aria-hidden="true">*</span></label>
-            <input class="formulario__control" id="contacto-telefono" name="telefono" type="tel"
-                   autocomplete="tel" placeholder="Ej. 52 1234 5678" required>
+
+          <div class="formulario__fila">
+            <div class="formulario__campo">
+              <label class="formulario__etiqueta" for="contacto-correo">Correo electrónico <span aria-hidden="true">*</span></label>
+              <input class="formulario__control" id="contacto-correo" formControlName="correo" type="email"
+                     autocomplete="email" placeholder="nombre@empresa.com" aria-required="true"
+                     [attr.aria-invalid]="error('correo') ? true : null"
+                     [attr.aria-describedby]="error('correo') ? 'contacto-correo-error' : null">
+              @if (error('correo'); as e) { <p class="formulario__error" id="contacto-correo-error">{{ e }}</p> }
+            </div>
+            <div class="formulario__campo">
+              <label class="formulario__etiqueta" for="contacto-telefono">Teléfono <span aria-hidden="true">*</span></label>
+              <input class="formulario__control" id="contacto-telefono" formControlName="telefono" type="tel"
+                     autocomplete="tel" placeholder="Ej. 52 1234 5678" aria-required="true"
+                     [attr.aria-invalid]="error('telefono') ? true : null"
+                     [attr.aria-describedby]="error('telefono') ? 'contacto-telefono-error' : null">
+              @if (error('telefono'); as e) { <p class="formulario__error" id="contacto-telefono-error">{{ e }}</p> }
+            </div>
           </div>
-        </div>
 
-        <div class="formulario__campo">
-          <label class="formulario__etiqueta" for="contacto-mensaje">Mensaje <span aria-hidden="true">*</span></label>
-          <textarea class="formulario__control formulario__control--area" id="contacto-mensaje" name="mensaje"
-                    rows="5" placeholder="Cuéntenos qué equipo o servicio necesita" required></textarea>
-        </div>
+          <div class="formulario__campo">
+            <label class="formulario__etiqueta" for="contacto-mensaje">Mensaje <span aria-hidden="true">*</span></label>
+            <textarea class="formulario__control formulario__control--area" id="contacto-mensaje" formControlName="mensaje"
+                      rows="5" placeholder="Cuéntenos qué equipo o servicio necesita" aria-required="true"
+                      [attr.aria-invalid]="error('mensaje') ? true : null"
+                      [attr.aria-describedby]="error('mensaje') ? 'contacto-mensaje-error' : null"></textarea>
+            @if (error('mensaje'); as e) { <p class="formulario__error" id="contacto-mensaje-error">{{ e }}</p> }
+          </div>
 
-        <button class="formulario__boton" type="submit">Enviar mensaje</button>
-      </form>
+          <!-- Trampa para robots: fuera de la pantalla, sin teclado ni lector de pantalla.
+               aria-hidden va en el contenedor para esconder también la etiqueta -->
+          <div class="campo-trampa" aria-hidden="true">
+            <label for="contacto-sitio-web">Sitio web</label>
+            <input id="contacto-sitio-web" name="sitioWeb" formControlName="sitioWeb" type="text"
+                   tabindex="-1" autocomplete="off">
+          </div>
+
+          <!-- aria-disabled y no disabled: un botón deshabilitado suelta el foco del teclado.
+               El doble envío lo frena enviar() -->
+          <button class="formulario__boton" type="submit" [attr.aria-disabled]="estado() === 'enviando'">
+            {{ estado() === 'enviando' ? 'Enviando…' : 'Enviar mensaje' }}
+          </button>
+        </form>
+      }
     </div>
   </div>
 </section>

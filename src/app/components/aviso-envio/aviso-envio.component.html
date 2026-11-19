@@ -1,0 +1,32 @@
+<div class="aviso" role="status" tabindex="-1" #region>
+  @if (estado() === 'exito') {
+    <div class="aviso__caja aviso__caja--exito">
+      <svg class="aviso__icono" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m7.5 12.5 3 3 6-6.5" />
+      </svg>
+      <h2 class="aviso__titulo" [id]="idTitulo()">{{ titulo() }}</h2>
+      <p class="aviso__texto">{{ texto() }}</p>
+    </div>
+  } @else if (fallo()) {
+    <div class="aviso__caja aviso__caja--error">
+      <p class="aviso__titulo aviso__titulo--error">No se pudo enviar su {{ que() }}.</p>
+      <p class="aviso__texto">Lo que escribió sigue en el formulario. Inténtelo de nuevo o comuníquese con nosotros:</p>
+      <ul class="aviso__datos">
+        <li>
+          Teléfono:
+          @for (t of contacto.telefonos; track t.href; let ultimo = $last) {
+            <a class="aviso__enlace" [href]="t.href">{{ t.texto }}</a>@if (!ultimo) {, }
+          }
+        </li>
+        <li>Correo: <a class="aviso__enlace" [href]="'mailto:' + contacto.correo">{{ contacto.correo }}</a></li>
+      </ul>
+      <!-- aria-disabled y no disabled: un botón deshabilitado suelta el foco del teclado -->
+      <button class="aviso__boton" type="button"
+              [attr.aria-disabled]="estado() === 'enviando'"
+              (click)="pedirReintento()">
+        {{ estado() === 'enviando' ? 'Enviando…' : 'Intentar de nuevo' }}
+      </button>
+    </div>
+  }
+</div>

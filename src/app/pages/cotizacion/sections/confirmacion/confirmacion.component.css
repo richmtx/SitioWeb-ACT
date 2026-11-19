@@ -1,0 +1,203 @@
+:host {
+    display: block;
+}
+
+/* Mismos márgenes que encabezado + solicitud, a las que reemplaza */
+.confirmacion {
+    padding: 64px 24px 96px;
+}
+
+/* Ancho del contenedor; el contenido, en columna al centro */
+.confirmacion__tarjeta {
+    max-width: var(--act-contenedor);
+    margin: 0 auto;
+    padding: 56px clamp(20px, 4vw, 64px);
+    border-radius: 28px;
+    background: var(--act-marino-050);
+    display: grid;
+    justify-items: center;
+    gap: 32px;
+}
+
+.confirmacion__aviso {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    max-width: 52ch;
+    text-align: center;
+}
+
+/* Solo recibe foco por código, al aparecer */
+.confirmacion__aviso:focus {
+    outline: none;
+}
+
+/* Verde sobre marino-050: 4.4:1 (gráfico: pide 3:1) */
+.confirmacion__icono {
+    width: 56px;
+    height: 56px;
+    fill: none;
+    stroke: var(--act-exito);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Negro sobre marino-050: 18.3:1 */
+.confirmacion__titulo {
+    font-size: clamp(28px, 3.2vw, 40px);
+    letter-spacing: -0.03em;
+    color: var(--act-negro);
+}
+
+/* Gris fuerte sobre marino-050: 6.58:1 */
+.confirmacion__texto {
+    margin: 0;
+    font-size: 17px;
+    color: var(--act-gris-fuerte);
+    text-wrap: balance;
+}
+
+/* Resumen: renglones del carrito sin controles */
+.resumen {
+    width: 100%;
+    max-width: 760px;
+    padding: 8px 24px;
+    border-radius: 20px;
+    background: var(--act-superficie);
+}
+
+.resumen__titulo {
+    padding: 16px 0;
+    font-size: 18px;
+    color: var(--act-negro);
+    border-bottom: 1px solid var(--act-borde);
+}
+
+.resumen__items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.art {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--act-borde);
+}
+
+.art__img {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    background: var(--act-fondo-suave);
+    overflow: hidden;
+}
+
+.art__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.art__info > *,
+.art__cantidad,
+.resumen__total {
+    margin: 0;
+}
+
+/* Gris sobre blanco: 4.83:1 */
+.art__marca {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--act-gris);
+}
+
+.art__info .art__modelo {
+    margin: 2px 0 4px;
+    font-size: 17px;
+    letter-spacing: 0;
+    color: var(--act-negro);
+    overflow-wrap: anywhere;
+}
+
+/* Gris fuerte sobre blanco: 7.56:1 */
+.art__desc,
+.art__cantidad {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--act-gris-fuerte);
+}
+
+.art__cantidad strong,
+.resumen__total strong {
+    color: var(--act-negro);
+    font-variant-numeric: tabular-nums;
+}
+
+.resumen__total {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+    font-weight: 600;
+    color: var(--act-negro);
+}
+
+/* Pizarra sobre ámbar: 7.2:1; sobre ámbar-600: 5.6:1 */
+.confirmacion__boton {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 28px;
+    border-radius: 8px;
+    background: var(--act-ambar);
+    color: var(--act-pizarra);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 150ms ease;
+}
+
+.confirmacion__boton:hover,
+.confirmacion__boton:focus-visible {
+    background: var(--act-ambar-600);
+}
+
+.confirmacion__boton:focus-visible {
+    outline: 2px solid var(--act-marino);
+    outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+    .confirmacion {
+        padding: 48px 16px 64px;
+    }
+
+    .confirmacion__tarjeta {
+        padding-block: 40px;
+        gap: 24px;
+    }
+
+    .resumen {
+        padding: 4px 16px;
+    }
+
+    .art {
+        grid-template-columns: 64px minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .art__cantidad {
+        grid-column: 2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .confirmacion__boton {
+        transition: none;
+    }
+}

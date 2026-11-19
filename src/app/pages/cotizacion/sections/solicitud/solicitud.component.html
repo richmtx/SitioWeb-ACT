@@ -1,4 +1,4 @@
 <div class="solicitud">
   <app-cotizacion-lista />
-  <app-cotizacion-datos />
+  <app-cotizacion-datos (enviada)="enviada.emit($event)" />
 </div>

@@ -120,6 +120,23 @@
     outline-offset: 2px;
 }
 
+.formulario__boton[aria-disabled="true"] {
+    background: var(--act-ambar-600);
+    cursor: progress;
+}
+
+/* El borde rojo acompaña al texto del error, no lo sustituye */
+.formulario__control[aria-invalid="true"] {
+    border-color: var(--smpte-rojo);
+}
+
+/* Rojo sobre marino-050: 5.9:1 */
+.formulario__error {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--smpte-rojo);
+}
+
 @media (max-width: 1023px) {
     .formulario {
         padding-block: 80px 48px;

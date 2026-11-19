@@ -120,3 +120,13 @@ html[data-cotizacion] .nav__cta::after {
     font-variant-numeric: tabular-nums;
     visibility: hidden;
 }
+
+/* Campo trampa de los formularios (sitioWeb): fuera de la pantalla y no con
+   display: none ni hidden, porque muchos robots se saltan los campos ocultos así */
+.campo-trampa {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
