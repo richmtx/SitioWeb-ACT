@@ -14,7 +14,7 @@
     <ul class="lista__items">
       @for (a of cotizacion.articulos(); track a.id) {
         <li class="art">
-          <div class="art__img">
+          <div class="art__img" [class.art__img--sin-foto]="!a.imagen">
             <!-- Decorativa: la marca y el modelo van en texto al lado -->
             @if (a.imagen) {
               <img [src]="a.imagen" alt="" width="76" height="76" loading="lazy">

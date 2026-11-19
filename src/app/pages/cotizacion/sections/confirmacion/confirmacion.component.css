@@ -89,12 +89,16 @@
     border-bottom: 1px solid var(--act-borde);
 }
 
+/* Misma medida con foto y sin ella; con foto, sin recuadro */
 .art__img {
     width: 64px;
     height: 64px;
+}
+
+/* Gris solo en el marcador «sin fotografía» */
+.art__img--sin-foto {
     border-radius: 12px;
     background: var(--act-fondo-suave);
-    overflow: hidden;
 }
 
 .art__img img {

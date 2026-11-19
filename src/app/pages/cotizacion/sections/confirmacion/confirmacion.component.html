@@ -16,7 +16,7 @@
         <ul class="resumen__items">
           @for (a of equipos(); track a.id) {
             <li class="art">
-              <div class="art__img">
+              <div class="art__img" [class.art__img--sin-foto]="!a.imagen">
                 <!-- Decorativa: la marca y el modelo van en texto al lado -->
                 @if (a.imagen) {
                   <img [src]="a.imagen" alt="" width="64" height="64" loading="lazy">
