@@ -97,7 +97,10 @@ export const PRODUCTOS: Producto[] = [
       'Cinco potencias de 350 W a 2,5 kW sobre el mismo chasis.',
     ficha: '/fichas/serie-xt.pdf',
     datosClave: ['350 W a 2,5 kW', '2 unidades de rack', '17 kg', 'Telemetría incluida', 'Respaldo en 48 V CC'],
-    imagenes: ['/img/productos/transmisor-fm-serie-xt.webp'],
+    imagenes: [
+      '/img/productos/transmisor-fm-serie-xt.webp',
+      '/img/productos/transmisor-fm-serie-xt-2.webp'
+    ],
     descripcionLarga:
       'Los cinco modelos comparten el mismo gabinete de dos unidades de rack y las mismas tarjetas: ' +
       'modulador, generador estéreo, codificador RDS y control son idénticos en toda la serie. Entre un ' +
@@ -186,7 +189,11 @@ export const PRODUCTOS: Producto[] = [
       'con procesador de audio y codificador estéreo integrados.',
     ficha: '/fichas/linea-ex.pdf',
     datosClave: ['300 W a 3 kW', '2 unidades de rack', 'Desde 14,1 kg', 'Procesador de audio integrado'],
-    imagenes: [],
+    imagenes: [
+      '/img/productos/transmisor-fm-linea-ex.webp',
+      '/img/productos/transmisor-fm-linea-ex-2.webp',
+      '/img/productos/transmisor-fm-linea-ex-3.webp'
+    ],
     descripcionLarga:
       'Cuatro modelos de 300, 500, 1.000 y 3.000 watts con amplificación LDMOS y potencia ajustable. La ' +
       'potencia se programa por objetivo, con reducción opcional según horario. Trae procesador de audio ' +
@@ -269,7 +276,11 @@ export const PRODUCTOS: Producto[] = [
       'con procesador de audio y codificador estéreo integrados.',
     ficha: '/fichas/ex25-radcom.pdf',
     datosClave: ['25 W', '1 unidad de rack', '4,1 kg', '110 o 220 V', 'Procesador de audio integrado'],
-    imagenes: [],
+    imagenes: [
+      '/img/productos/transmisor-fm-ex25-radcom.webp',
+      '/img/productos/transmisor-fm-ex25-radcom-2.webp',
+      '/img/productos/transmisor-fm-ex25-radcom-3.webp'
+    ],
     descripcionLarga:
       'Transmisor pensado para radio comunitaria. La potencia se fija en 25 watts por control de ' +
       'objetivo: la CPU ajusta el voltaje de la fuente hasta alcanzar exactamente esa potencia de salida, ' +

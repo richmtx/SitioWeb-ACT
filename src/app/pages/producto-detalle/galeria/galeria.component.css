@@ -77,6 +77,37 @@
     border: 2px solid var(--act-marino);
 }
 
+/* Señales que no dependen del tono: las inactivas van atenuadas (luminosidad)
+   y la activa lleva una barra inferior (forma) */
+.miniatura img {
+    transition: opacity 200ms ease-out;
+}
+
+.miniatura[aria-pressed="false"] img {
+    opacity: 0.55;
+}
+
+.miniatura[aria-pressed="false"]:hover img,
+.miniatura[aria-pressed="false"]:focus-visible img {
+    opacity: 1;
+}
+
+.miniatura[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: var(--act-marino);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .miniatura img {
+        transition: none;
+    }
+}
+
 .miniatura:focus-visible {
     outline: 2px solid var(--act-marino);
     outline-offset: 2px;
