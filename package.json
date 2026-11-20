@@ -8,7 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "optimizar": "node tools/optimizar.mjs",
-    "postbuild": "node -e \"require('fs').copyFileSync('dist/sw-act/browser/404/index.html','dist/sw-act/browser/404.html')\""
+    "postbuild": "node tools/sitemap.mjs"
   },
   "private": true,
   "dependencies": {

@@ -13,6 +13,19 @@
   <link rel="icon" type="image/png" href="img/favicon-barras-180.png" sizes="180x180">
   <link rel="apple-touch-icon" href="img/favicon-barras-180.png">
 
+  <!-- Open Graph fijo. og:title, og:description, og:url y el canónico los pone
+       TituloStrategy (core/titulo.strategy.ts) en cada página. La imagen va con
+       dirección absoluta: WhatsApp y las redes no resuelven rutas relativas.
+       Dominio: el mismo de URL_SITIO (core/sitio.config.ts) -->
+  <meta property="og:site_name" content="ACT">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:image" content="https://act-tdt.com/img/og-act.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ACT — Equipo profesional para radio y televisión">
+  <meta name="twitter:card" content="summary_large_image">
+
   <!-- El HTML prerenderizado no trae la pastilla del navbar (la solicitud vive en
        localStorage). Esto solo reserva su hueco para que el botón no cambie de ancho
        al hidratar; el navbar quita el atributo en cuanto pinta la pastilla real. -->
