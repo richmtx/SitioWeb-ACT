@@ -31,6 +31,19 @@
     font-weight: 500;
 }
 
+/* Razón social: dato secundario. Hereda --act-marino-texto-suave de la franja;
+   el peso normal la pone un paso detrás de la leyenda (500) */
+.nav__razon-social {
+    font-weight: 400;
+}
+
+/* Hasta 1140px no cabe con holgura junto a los enlaces: se oculta y la leyenda queda sola */
+@media (max-width: 1140px) {
+    .nav__razon-social {
+        display: none;
+    }
+}
+
 .nav__utilidad-lista {
     display: flex;
     align-items: center;
