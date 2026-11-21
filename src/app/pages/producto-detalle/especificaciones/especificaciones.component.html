@@ -3,7 +3,7 @@
 
   <div class="reticula">
     @for (g of grupos(); track g.titulo) {
-      <div class="grupo" [class.grupo--completo]="g.anchoCompleto">
+      <div class="grupo" [class.grupo--completo]="completos().has($index)">
         <h3 class="grupo__titulo">{{ g.titulo }}</h3>
         <dl class="lista">
           @for (f of g.filas; track f.etiqueta) {

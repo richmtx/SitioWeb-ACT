@@ -60,6 +60,6 @@ export interface FilaModelo {
 export interface GrupoEspec {
   titulo: string;
   filas: { etiqueta: string; valor: string }[];
-  /** Ocupa las dos columnas de la retícula */
+  /** Ocupa las dos columnas aunque tenga pareja. El grupo que queda solo en su renglón ya lo hace sin este campo */
   anchoCompleto?: boolean;
 }

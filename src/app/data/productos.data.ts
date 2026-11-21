@@ -77,7 +77,6 @@ export const PRODUCTOS: Producto[] = [
       },
       {
         titulo: 'Entradas de audio',
-        anchoCompleto: true,
         filas: [
           { etiqueta: 'XLR', valor: 'Hembra, analógica balanceada de 600 ohms y digital AES/EBU de 24 bits, con selección automática de 32 a 192 kHz' },
           { etiqueta: 'MPX, SCA y RDS', valor: 'Conectores BNC con ajuste digital de nivel de +15 a −10 dBm' },
@@ -168,7 +167,6 @@ export const PRODUCTOS: Producto[] = [
       },
       {
         titulo: 'Entradas de audio',
-        anchoCompleto: true,
         filas: [
           { etiqueta: 'XLR', valor: 'Hembra, analógica balanceada de 600 ohms y digital AES/EBU de 24 bits, con selección automática de 32 a 192 kHz' },
           { etiqueta: 'MPX, SCA y RDS', valor: 'Conectores BNC con ajuste digital de nivel de +15 a −10 dBm' },
@@ -255,7 +253,6 @@ export const PRODUCTOS: Producto[] = [
       },
       {
         titulo: 'Entradas de audio',
-        anchoCompleto: true,
         filas: [
           { etiqueta: 'XLR', valor: 'Hembra, balanceada de 600 ohms' },
           { etiqueta: 'Respuesta', valor: '20 Hz a 15 kHz' },
@@ -333,7 +330,6 @@ export const PRODUCTOS: Producto[] = [
       },
       {
         titulo: 'Entradas de audio',
-        anchoCompleto: true,
         filas: [
           { etiqueta: 'XLR', valor: 'Hembra, balanceada de 600 ohms' },
           { etiqueta: 'Respuesta', valor: '20 Hz a 15 kHz' },
@@ -350,7 +346,45 @@ export const PRODUCTOS: Producto[] = [
     marca: 'Shure',
     categoria: 'Micrófonos y soportes',
     modelo: 'BLX24R/SM58',
-    descripcion: 'Sistema de micrófono inalámbrico de mano para eventos y producción. Banda J11, 596–616 MHz.'
+    descripcion: 'Sistema de micrófono inalámbrico de mano para eventos y producción. Banda J11, 596–616 MHz.',
+    ficha: '/fichas/shure-blx.pdf',
+    datosClave: ['91 m de alcance', 'Hasta 14 horas de batería', '100 dB de rango dinámico', 'Receptor de rack'],
+    imagenes: ['/img/productos/shure-blx24r-sm58.webp'],
+    descripcionLarga:
+      'Sistema inalámbrico de mano que combina el micrófono SM58 con el transmisor BLX2 y el receptor de ' +
+      'rack BLX4R. La selección de frecuencia es automática: una sola pulsación busca la mejor frecuencia ' +
+      'disponible y el transmisor se sincroniza con el receptor.\n\n' +
+      'Admite hasta doce sistemas compatibles por banda de frecuencia, según la región. El transmisor ' +
+      'funciona con dos pilas AA y da hasta catorce horas de uso. Incluye estuche acolchado y pinza para ' +
+      'micrófono.',
+    especificaciones: [
+      {
+        titulo: 'Transmisión',
+        filas: [
+          { etiqueta: 'Alcance', valor: '91 metros en línea de vista; varía según absorción, reflexión e interferencia de radiofrecuencia' },
+          { etiqueta: 'Frecuencias disponibles', valor: 'Entre 524 y 865 MHz, según la regulación de cada país' },
+          { etiqueta: 'Potencia de salida del transmisor', valor: '10 mW típicos, varía por región' }
+        ]
+      },
+      {
+        titulo: 'Audio',
+        filas: [
+          { etiqueta: 'Rango de audio', valor: 'De 50 a 15 000 Hz, según el micrófono' },
+          { etiqueta: 'Rango dinámico', valor: '100 dB con ponderación A' },
+          { etiqueta: 'Distorsión del sistema', valor: '0,5% THD típico' },
+          { etiqueta: 'Conectores de salida', valor: 'XLR y 6,3 mm no balanceada' },
+          { etiqueta: 'Nivel máximo de salida', valor: '−27 dBV en XLR, −13 dBV en 6,3 mm' }
+        ]
+      },
+      {
+        titulo: 'Alimentación y entorno',
+        filas: [
+          { etiqueta: 'Transmisor', valor: 'Dos pilas AA, alcalinas o recargables, hasta 14 horas' },
+          { etiqueta: 'Receptor BLX4R', valor: 'De 12 a 18 V CC a 260 mA, con fuente externa' },
+          { etiqueta: 'Temperatura', valor: 'De −18 a +50 °C' }
+        ]
+      }
+    ]
   },
   {
     id: 'shure-55sh-series-ii',
@@ -358,7 +392,8 @@ export const PRODUCTOS: Producto[] = [
     marca: 'Shure',
     categoria: 'Micrófonos y soportes',
     modelo: '55SH Series II',
-    descripcion: 'Micrófono vocal clásico, diseñado para estudio de grabación.'
+    descripcion: 'Micrófono vocal dinámico de diseño clásico, con cuerpo cromado satinado y montura giratoria ' +
+      'integrada. Respuesta de 50 Hz a 15 kHz.'
   },
   {
     id: 'dbx-286s',
@@ -366,22 +401,189 @@ export const PRODUCTOS: Producto[] = [
     marca: 'dbx',
     categoria: 'Audio profesional',
     modelo: '286s',
-    descripcion: 'Preamplificador de micrófono de calidad de estudio con cuatro procesadores.'
+    descripcion: 'Preamplificador de micrófono y procesador de canal en una unidad de rack, con compresor, ' +
+      'de-esser, realzador y expansor.',
+    ficha: '/fichas/dbx-286s.pdf',
+    datosClave: ['1 unidad de rack', 'Cuatro procesadores', '+48 V de alimentación fantasma', '105 dB de rango dinámico', '2 kg'],
+    imagenes: [
+      '/img/productos/dbx-286s.webp',
+      '/img/productos/dbx-286s-2.webp'
+    ],
+    descripcionLarga:
+      'Reúne en un solo equipo un preamplificador de micrófono de calidad de estudio y cuatro procesadores ' +
+      'que se usan por separado o combinados: compresor OverEasy, de-esser sintonizable, realzador de ' +
+      'graves y agudos, y expansor con compuerta de ruido.\n\n' +
+      'El preamplificador tiene control amplio de ganancia, alimentación fantasma conmutable de +48 V y ' +
+      'filtro pasa altos de 80 Hz para quitar zumbido, retumbo y ruido de viento. La entrada XLR balanceada ' +
+      'flotante acepta señales balanceadas y no balanceadas, y la entrada de línea de 6,3 mm permite ' +
+      'procesar instrumentos electrónicos o pistas ya grabadas.\n\n' +
+      'El conector de inserción permite intercalar un procesador externo entre el preamplificador y la ' +
+      'sección de procesamiento, o mandar la señal del preamplificador a otro destino.',
+    especificaciones: [
+      {
+        titulo: 'Entradas',
+        filas: [
+          { etiqueta: 'Micrófono', valor: 'XLR balanceada flotante, 4,2 kΩ, ganancia de 0 a 60 dB' },
+          { etiqueta: 'Línea', valor: '6,3 mm TRS, 10 kΩ no balanceada y 20 kΩ balanceada, ganancia de −15 a +45 dB' },
+          { etiqueta: 'Alimentación fantasma', valor: '+48 V' },
+          { etiqueta: 'Rechazo de modo común', valor: 'Mayor a 40 dB, típico 55 dB' },
+          { etiqueta: 'Ruido equivalente de entrada', valor: '−125 dBu' }
+        ]
+      },
+      {
+        titulo: 'Salida',
+        filas: [
+          { etiqueta: 'Conector', valor: '6,3 mm TRS, balanceada o no balanceada' },
+          { etiqueta: 'Impedancia', valor: '100 Ω no balanceada, 200 Ω balanceada' },
+          { etiqueta: 'Nivel máximo', valor: 'Mayor a +21 dBu' },
+          { etiqueta: 'Respuesta en frecuencia', valor: 'De 20 Hz a 20 kHz, ±0,5 dB' },
+          { etiqueta: 'Distorsión', valor: 'Menor a 0,08% con el procesamiento apagado' }
+        ]
+      },
+      {
+        titulo: 'Procesadores',
+        anchoCompleto: true,
+        filas: [
+          { etiqueta: 'Compresor', valor: 'Umbral de −40 a +20 dBu, característica OverEasy, relación mayor a 4:1, compresión máxima de 30 dB' },
+          { etiqueta: 'De-esser', valor: 'De 800 Hz a 10 kHz, filtro pasa altos de 12 dB por octava' },
+          { etiqueta: 'Realzador', valor: 'Hasta 15 dB de realce en agudos; en graves, campana a 80 Hz y corte a 250 Hz' },
+          { etiqueta: 'Expansor y compuerta', valor: 'Umbral de apagado a +15 dBu, relación de 1,5:1 a 10:1, profundidad mayor a 50 dB' }
+        ]
+      },
+      {
+        titulo: 'Generales',
+        filas: [
+          { etiqueta: 'Rango dinámico', valor: 'Típicamente 105 dB' },
+          { etiqueta: 'Consumo', valor: '15 W' },
+          { etiqueta: 'Temperatura', valor: 'De 0 a 45 °C' },
+          { etiqueta: 'Dimensiones', valor: '48,5 × 14,6 × 4,5 cm, 1 unidad de rack' },
+          { etiqueta: 'Peso', valor: '2,04 kg' }
+        ]
+      }
+    ]
   },
   {
     id: 'mackie-mix-12-fx',
-    slug: 'mackie-mix-12-fx',
+    slug: 'mackie-serie-mix',
     marca: 'Mackie',
     categoria: 'Audio profesional',
-    modelo: 'Mix 12 FX',
-    descripcion: 'Mezcladora de 12 canales con efectos, cuatro entradas de micrófono y ecualizador de tres bandas.'
+    modelo: 'Mezcladora compacta serie Mix',
+    descripcion: 'Mezcladoras compactas de 5, 8 y 12 canales, con chasis metálico y preamplificadores de bajo ruido.',
+    ficha: '/fichas/serie-mix.pdf',
+    datosClave: ['5, 8 o 12 canales', 'Chasis metálico', 'Alimentación fantasma', 'Doce efectos en la Mix12FX'],
+    imagenes: [
+      '/img/productos/mackie-mix12fx.webp',
+      '/img/productos/mackie-mix12fx-2.webp',
+      '/img/productos/mackie-mix12fx-3.webp'
+    ],
+    descripcionLarga:
+      'Tres mezcladoras compactas que comparten el mismo diseño de preamplificador, con alto margen ' +
+      'dinámico y bajo ruido. El chasis es metálico en los tres modelos.\n\n' +
+      'Todas traen entradas de micrófono y línea con ecualizador multibanda, control de panorámico, ' +
+      'indicador de saturación y alimentación fantasma para micrófonos de condensador, además de entradas ' +
+      'y salidas RCA para reproducción o grabación y salida de audífonos.\n\n' +
+      'La Mix12FX agrega filtro de corte bajo a 75 Hz, operación conmutable entre +4 y −10 dB, y doce ' +
+      'efectos integrados entre reverberaciones, coros y retardos. La Mix8 y la Mix12FX incluyen salidas ' +
+      'estéreo de sala de control.',
+    tablaModelos: {
+      columnas: ['Canales', 'Efectos', 'Dimensiones', 'Peso'],
+      filas: [
+        { modelo: 'Mix5', valores: ['5', 'No', '140 × 196 × 43 mm', '0,6 kg'] },
+        { modelo: 'Mix8', valores: ['8', 'No', '198 × 244 × 53 mm', '1,1 kg'] },
+        { modelo: 'Mix12FX', valores: ['12', '12 integrados', '297 × 244 × 53 mm', '1,7 kg'] }
+      ]
+    },
+    especificaciones: [
+      {
+        titulo: 'Audio',
+        filas: [
+          { etiqueta: 'Respuesta en frecuencia', valor: 'De 20 Hz a 30 kHz, +0/−1 dB' },
+          { etiqueta: 'Distorsión', valor: 'Menor a 0,01% a +4 dBu' },
+          { etiqueta: 'Ruido equivalente de entrada', valor: '−125 dBu en Mix5 y Mix8, −122 dBu en Mix12FX' },
+          { etiqueta: 'Rechazo de modo común', valor: 'Mejor que 70 dB a 1 kHz' },
+          { etiqueta: 'Diafonía', valor: '−85 dB a 1 kHz' }
+        ]
+      },
+      {
+        titulo: 'Ecualizador',
+        filas: [
+          { etiqueta: 'Agudos', valor: '±15 dB a 12 kHz' },
+          { etiqueta: 'Medios', valor: '±15 dB a 2,5 kHz' },
+          { etiqueta: 'Graves', valor: '±15 dB a 80 Hz' },
+          { etiqueta: 'Filtro de corte bajo', valor: '18 dB por octava, −3 dB a 75 Hz, solo en la Mix12FX' }
+        ]
+      },
+      {
+        titulo: 'Impedancias y niveles',
+        filas: [
+          { etiqueta: 'Entrada de micrófono', valor: '2 kΩ en Mix5, 3,8 kΩ en Mix8 y Mix12FX' },
+          { etiqueta: 'Demás entradas', valor: '10 kΩ o más' },
+          { etiqueta: 'Nivel máximo en entrada de micrófono', valor: '+18 dBu en Mix5, +19 dBu en Mix8 y Mix12FX' },
+          { etiqueta: 'Demás entradas y salidas', valor: '+21 dBu' }
+        ]
+      },
+      {
+        titulo: 'Generales',
+        filas: [
+          { etiqueta: 'Alimentación', valor: '120 V, 60 Hz' },
+          { etiqueta: 'Temperatura', valor: 'De 0 a 40 °C' }
+        ]
+      }
+    ]
   },
   {
     id: 'belden-cable-y-conectores',
-    slug: 'belden-cable-y-conectores',
+    slug: 'belden-1817r',
     marca: 'Belden',
     categoria: 'Cables y conectores',
-    modelo: 'Cable y conectores',
-    descripcion: 'Cable y conectores profesionales para instalación de estudio y transmisión.'
+    modelo: '1817R',
+    descripcion: 'Cable snake de audio de 8 pares, con blindaje individual por par y blindaje general, para ' +
+      'interconexión multicanal entre micrófonos, consolas y amplificadores.',
+    ficha: '/fichas/belden-1817r.pdf',
+    datosClave: ['8 pares', 'Calibre 22 AWG', '12,8 mm de diámetro', '300 V', 'Clasificación CMR'],
+    imagenes: ['/img/productos/belden-1817r.webp'],
+    descripcionLarga:
+      'Cable multipar para interconectar equipo de audio: micrófonos, bocinas, amplificadores y consolas, ' +
+      'en eventos en vivo o en estudio. Cada par va blindado por separado con cinta de aluminio y poliéster ' +
+      'al 100% de cobertura y lleva su propia chaqueta de PVC, lo que facilita pelarlo y reduce la diafonía ' +
+      'entre canales.\n\n' +
+      'Sobre los ocho pares lleva un blindaje general Beldfoil, también al 100%, y una chaqueta exterior de ' +
+      'PVC con cordón de rasgado. Está clasificado CMR para instalación en ductos verticales entre pisos.',
+    especificaciones: [
+      {
+        titulo: 'Construcción',
+        filas: [
+          { etiqueta: 'Pares', valor: '8, calibre 22 AWG, 7 hilos de calibre 30, cobre estañado' },
+          { etiqueta: 'Aislamiento', valor: 'Polipropileno de 0,25 mm' },
+          { etiqueta: 'Blindaje por par', valor: 'Cinta de aluminio y poliéster, 100% de cobertura, con hilo de drenaje de 22 AWG' },
+          { etiqueta: 'Blindaje general', valor: 'Cinta de aluminio y poliéster, 100%, con hilo de drenaje de 18 AWG' },
+          { etiqueta: 'Chaqueta exterior', valor: 'PVC de 0,76 mm con cordón de rasgado' },
+          { etiqueta: 'Diámetro total', valor: '12,8 mm' }
+        ]
+      },
+      {
+        titulo: 'Eléctricas',
+        filas: [
+          { etiqueta: 'Resistencia del conductor', valor: '14,8 Ω cada 300 m' },
+          { etiqueta: 'Capacitancia entre conductores', valor: '100 pF/m' },
+          { etiqueta: 'Impedancia característica', valor: '50 Ω' },
+          { etiqueta: 'Velocidad de propagación', valor: '66%' },
+          { etiqueta: 'Corriente máxima', valor: '1,45 A por conductor a 25 °C' },
+          { etiqueta: 'Tensión', valor: '300 V, CMR' }
+        ]
+      },
+      {
+        titulo: 'Mecánicas y normas',
+        filas: [
+          { etiqueta: 'Temperatura de operación', valor: 'De −20 a +60 °C' },
+          { etiqueta: 'Radio de curvatura mínimo', valor: '130 mm' },
+          { etiqueta: 'Tensión máxima de jalado', valor: '110 kg' },
+          { etiqueta: 'Peso', valor: '66 kg cada 300 m' },
+          { etiqueta: 'Uso', valor: 'Interiores, incluido ducto vertical' },
+          { etiqueta: 'Inflamabilidad', valor: 'UL 1666 Riser, FT4' },
+          { etiqueta: 'Cumplimiento', valor: 'NEC artículo 800 CMR, marca CE, RoHS 2, WEEE' }
+        ]
+      }
+    ]
   }
 ];
