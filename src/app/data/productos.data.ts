@@ -566,6 +566,8 @@ export const PRODUCTOS: Producto[] = [
       }
     ]
   },
+  // Shure 55SH: especificaciones tomadas de la hoja oficial de Shure. Faltan las dimensiones, porque en
+  // ese documento solo aparecen en un diagrama acotado, no en texto.
   {
     id: 'shure-55sh-series-ii',
     slug: 'shure-55sh-series-ii',
@@ -573,7 +575,49 @@ export const PRODUCTOS: Producto[] = [
     categoria: 'Micrófonos y soportes',
     modelo: '55SH Series II',
     descripcion: 'Micrófono vocal dinámico de diseño clásico, con cuerpo cromado satinado y montura giratoria ' +
-      'integrada. Respuesta de 50 Hz a 15 kHz.'
+      'integrada. Respuesta de 50 Hz a 15 kHz.',
+    datosClave: ['Dinámico cardioide', 'De 50 Hz a 15 kHz', 'Cuerpo cromado', '625 g', 'Interruptor integrado'],
+    descripcionLarga:
+      'Micrófono vocal dinámico de diseño clásico, con carcasa de fundición a presión cromada. La montura ' +
+      'giratoria viene integrada y se ajusta por fricción, con rosca de 5/8"-27 para base de piso o de ' +
+      'mesa.\n\n' +
+      'El patrón cardioide es uniforme a lo largo de toda la banda y simétrico respecto al eje, lo que ' +
+      'reduce la captación de ruido de fondo y el riesgo de realimentación.\n\n' +
+      'Lleva interruptor de encendido y apagado integrado en el conector de la montura. Es el mismo diseño ' +
+      'Unidyne que Shure fabrica desde hace décadas y que sigue siendo habitual en cabinas de radio y en ' +
+      'escenario.',
+    especificaciones: [
+      {
+        titulo: 'Características',
+        filas: [
+          { etiqueta: 'Tipo', valor: 'Dinámico' },
+          { etiqueta: 'Patrón polar', valor: 'Cardioide, uniforme en toda la banda y simétrico respecto al eje' },
+          { etiqueta: 'Respuesta en frecuencia', valor: 'De 50 Hz a 15 kHz' },
+          { etiqueta: 'Polaridad', valor: 'Una presión positiva en el diafragma produce voltaje positivo en el pin 2 respecto al pin 3' }
+        ]
+      },
+      {
+        titulo: 'Eléctricas',
+        filas: [
+          { etiqueta: 'Impedancia', valor: 'Nominal de 150 Ω, real de 270 Ω, para entradas de micrófono de 75 a 300 Ω' },
+          { etiqueta: 'Sensibilidad a 1 kHz', valor: '−58,5 dB de nivel de potencia; voltaje en circuito abierto de −78,0 dB, equivalente a 0,13 mV' },
+          { etiqueta: 'Salida', valor: 'Baja impedancia, balanceada' }
+        ]
+      },
+      {
+        titulo: 'Construcción y accesorios',
+        anchoCompleto: true,
+        filas: [
+          { etiqueta: 'Acabado', valor: 'Carcasa de fundición a presión con cromado satinado' },
+          { etiqueta: 'Conector', valor: 'Profesional de tres pines' },
+          { etiqueta: 'Interruptor', valor: 'Encendido y apagado integrado en el conector de la montura' },
+          { etiqueta: 'Montura', valor: 'Giratoria autotensada, con rosca de 5/8"-27' },
+          { etiqueta: 'Peso', valor: '625 g' },
+          { etiqueta: 'Accesorios opcionales', valor: 'Bases de mesa S37A y S39A, transformadores de línea A85F y A95UF, cables C25B, C25E y C25J' },
+          { etiqueta: 'Refacciones', valor: 'Cápsula R115 e interruptor RK32S' }
+        ]
+      }
+    ]
   },
   {
     id: 'dbx-286s',
