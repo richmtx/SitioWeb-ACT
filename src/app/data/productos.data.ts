@@ -340,6 +340,186 @@ export const PRODUCTOS: Producto[] = [
       }
     ]
   },
+  // RS Radio: especificaciones tomadas del sitio del fabricante, rs-radio.com. Se omitieron a propósito
+  // el consumo, la eficiencia total en corriente alterna, la temperatura de operación y las dimensiones
+  // del modelo de 5 kW, porque el propio sitio da valores contradictorios y están pendientes de
+  // confirmación con RS.
+  {
+    id: 'rs-radio-transmisor-fm-rs-300w-2kw',
+    slug: 'transmisor-fm-rs-300w-2kw',
+    marca: 'RS Radio',
+    categoria: 'Radio AM, FM y TV',
+    modelo: 'Transmisor FM de 300 W a 2 kW',
+    descripcion: 'Serie de transmisores de FM en gabinete de dos unidades de rack, ' +
+      'disponible en seis potencias entre 300 y 2.000 watts.',
+    datosClave: ['De 300 W a 2 kW', '2 unidades de rack', '22 kg', 'Alimentación universal', 'Telemetría por navegador'],
+    imagenes: ['/img/productos/transmisor-fm-rs-300w-2kw.webp'],
+    descripcionLarga:
+      'Serie de transmisores de FM en gabinete de dos unidades de rack, disponible en seis potencias entre ' +
+      '300 y 2.000 watts. Amplificación LDMOS con eficiencia de radiofrecuencia de hasta 80%, y potencia de ' +
+      'salida ajustable desde cero hasta la nominal de cada modelo.\n\n' +
+      'La fuente es universal y acepta de 85 a 265 volts, sin configuración previa. Incluye protección por ' +
+      'temperatura que actúa a 60 °C, protección por relación de onda estacionaria y alarma de falla de ' +
+      'ventilador.\n\n' +
+      'El monitoreo y el control remoto se hacen desde el navegador, con la interfaz web integrada.',
+    especificaciones: [
+      {
+        titulo: 'Transmisión',
+        filas: [
+          { etiqueta: 'Banda', valor: 'De 87,5 a 108 MHz' },
+          { etiqueta: 'Paso', valor: '10 kHz' },
+          { etiqueta: 'Estabilidad de portadora', valor: '±200 Hz' },
+          { etiqueta: 'Desviación', valor: '±75 kHz' },
+          { etiqueta: 'Impedancia de salida', valor: '50 Ω' },
+          { etiqueta: 'Radiación de onda residual', valor: '65 dBc o mejor' },
+          { etiqueta: 'Supresión de subportadora', valor: 'Mayor a 65 dB' }
+        ]
+      },
+      {
+        titulo: 'Audio',
+        filas: [
+          { etiqueta: 'Entrada', valor: 'XLR balanceada de 600 Ω a +4 dBu, con ajuste de nivel en pasos de 0,01 dB' },
+          { etiqueta: 'Separación estéreo', valor: '60 dB' },
+          { etiqueta: 'Señal/ruido', valor: 'Mayor a 75 dB, de 30 Hz a 15 kHz' },
+          { etiqueta: 'Distorsión armónica', valor: 'Menor a 0,05%' },
+          { etiqueta: 'Respuesta', valor: 'De 30 Hz a 15 kHz, ±0,05 dB' },
+          { etiqueta: 'Modulación de señal piloto', valor: 'De 8 a 10%' },
+          { etiqueta: 'Preénfasis', valor: 'Seleccionable en 0, 50 o 75 µs' }
+        ]
+      },
+      {
+        titulo: 'Mecánicas y alimentación',
+        anchoCompleto: true,
+        filas: [
+          { etiqueta: 'Potencias disponibles', valor: '300, 500, 600, 1.000, 1.500 y 2.000 W' },
+          { etiqueta: 'Amplificación', valor: 'Transistores LDMOS, eficiencia de radiofrecuencia hasta 80%' },
+          { etiqueta: 'Alimentación', valor: 'Fuente universal de 85 a 265 V CA' },
+          { etiqueta: 'Dimensiones', valor: '460 × 480 × 88 mm, 2 unidades de rack' },
+          { etiqueta: 'Peso', valor: '22 kg' },
+          { etiqueta: 'Protecciones', valor: 'Temperatura a 60 °C, relación de onda estacionaria y alarma de ventilador' },
+          { etiqueta: 'Telemetría', valor: 'Interfaz web integrada' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'rs-radio-transmisor-fm-rs-3-5kw',
+    slug: 'transmisor-fm-rs-3-5kw',
+    marca: 'RS Radio',
+    categoria: 'Radio AM, FM y TV',
+    modelo: 'Transmisor FM de 3 a 5 kW',
+    descripcion: 'Transmisor de FM de media potencia en cinco unidades de rack, ' +
+      'con pantalla táctil a color y telemetría por Ethernet.',
+    datosClave: ['De 3 a 5 kW', '5 unidades de rack', '65 kg', 'Pantalla táctil de 5"', 'Telemetría por Ethernet'],
+    imagenes: ['/img/productos/transmisor-fm-rs-3-5kw.webp'],
+    descripcionLarga:
+      'Transmisor de FM de media potencia en gabinete de cinco unidades de rack, con amplificación LDMOS. ' +
+      'Se opera desde una pantalla LCD a color de cinco pulgadas con panel táctil, o de forma remota.\n\n' +
+      'La alimentación se configura para 220 o 380 volts de corriente alterna. El monitoreo remoto se hace ' +
+      'por Ethernet, RS-232, RS-485 y TCP/IP, con SNMP como opción, además del control por navegador.\n\n' +
+      'Incluye protección por relación de onda estacionaria, por sobretemperatura en la etapa de ' +
+      'radiofrecuencia y en la fuente, por sobre y baja tensión en corriente alterna y continua, y contra ' +
+      'circuito abierto o cortocircuito en la salida. Trae filtrado de red y protección contra descargas ' +
+      'atmosféricas, y reconecta de forma retardada tras un corte de energía.',
+    especificaciones: [
+      {
+        titulo: 'Transmisión',
+        filas: [
+          { etiqueta: 'Banda', valor: 'De 87,5 a 108 MHz' },
+          { etiqueta: 'Estabilidad', valor: '±200 Hz' },
+          { etiqueta: 'Potencia de salida', valor: '5.000 W' },
+          { etiqueta: 'Desviación máxima', valor: '±75 kHz' },
+          { etiqueta: 'Impedancia de salida', valor: '50 Ω' },
+          { etiqueta: 'Conector de salida', valor: '7/16 DIN hembra' }
+        ]
+      },
+      {
+        titulo: 'Audio',
+        filas: [
+          { etiqueta: 'Entrada', valor: 'XLR balanceada a 0 dBm' },
+          { etiqueta: 'Separación estéreo', valor: 'Mayor a 40 dB' },
+          { etiqueta: 'Distorsión', valor: 'Menor a 0,1%' },
+          { etiqueta: 'Respuesta', valor: 'De 30 Hz a 15 kHz, ±0,5 dB' }
+        ]
+      },
+      {
+        titulo: 'Control y protecciones',
+        anchoCompleto: true,
+        filas: [
+          { etiqueta: 'Amplificación', valor: 'Transistores LDMOS' },
+          { etiqueta: 'Alimentación', valor: '220 o 380 V CA, configurable' },
+          { etiqueta: 'Formato', valor: '5 unidades de rack' },
+          { etiqueta: 'Peso', valor: 'Alrededor de 65 kg' },
+          { etiqueta: 'Pantalla', valor: 'LCD a color de 5" con panel táctil' },
+          { etiqueta: 'Telemetría', valor: 'Ethernet, RS-232, RS-485 y TCP/IP; SNMP opcional; control por navegador' },
+          { etiqueta: 'Protecciones', valor: 'Relación de onda estacionaria, sobretemperatura en radiofrecuencia y en la fuente, sobre y baja tensión en CA y CC, circuito abierto y cortocircuito en la salida, filtrado de red, protección contra descargas atmosféricas y reconexión retardada' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'rs-radio-transmisor-fm-rs-10kw',
+    slug: 'transmisor-fm-rs-10kw',
+    marca: 'RS Radio',
+    categoria: 'Radio AM, FM y TV',
+    modelo: 'Transmisor FM de 10 kW',
+    descripcion: 'Transmisor de FM de alta potencia en gabinete, con módulos amplificadores ' +
+      'independientes y fuentes de alimentación redundantes.',
+    datosClave: ['10 kW', 'Gabinete de 28 unidades', 'Fuentes redundantes', 'Armónicos a −80 dBc', 'Telemetría web'],
+    imagenes: [
+      '/img/productos/transmisor-fm-rs-10kw.webp',
+      '/img/productos/transmisor-fm-rs-10kw-2.webp'
+    ],
+    descripcionLarga:
+      'Transmisor de FM de alta potencia en gabinete, armado con módulos amplificadores independientes. ' +
+      'Cada módulo lleva su propia fuente, su ventilación, su lógica de control y su filtro de salida, y ' +
+      'uno de ellos puede quedar como respaldo del conjunto.\n\n' +
+      'Las fuentes de alimentación son redundantes: si una falla, el equipo sigue transmitiendo. El ' +
+      'arranque es secuencial para limitar la corriente de irrupción, y tras un corte de energía la ' +
+      'reconexión es retardada.\n\n' +
+      'La potencia se ajusta de forma manual o automática. El monitoreo remoto se hace por Ethernet desde ' +
+      'el navegador.',
+    especificaciones: [
+      {
+        titulo: 'Transmisión',
+        filas: [
+          { etiqueta: 'Banda', valor: 'De 87,5 a 108 MHz' },
+          { etiqueta: 'Potencia de salida', valor: '10 kW nominales, ajustables' },
+          { etiqueta: 'Impedancia', valor: '50 Ω' },
+          { etiqueta: 'Conector de salida', valor: 'Brida EIA 1-5/8"' },
+          { etiqueta: 'Conector de entrada de radiofrecuencia', valor: 'N hembra' },
+          { etiqueta: 'Monitor de radiofrecuencia', valor: 'BNC hembra' },
+          { etiqueta: 'Armónicos', valor: '−80 dBc' },
+          { etiqueta: 'Pérdida de retorno de entrada', valor: '−20 dB' },
+          { etiqueta: 'Eficiencia de radiofrecuencia', valor: '80% típico' }
+        ]
+      },
+      {
+        titulo: 'Audio',
+        filas: [
+          { etiqueta: 'Señal/ruido en mono', valor: 'Mayor a 76 dB, típico 86 dB, de 30 Hz a 20 kHz' },
+          { etiqueta: 'Señal/ruido en estéreo', valor: 'Mayor a 72 dB, típico 77 dB' },
+          { etiqueta: 'Respuesta', valor: 'De 30 Hz a 15 kHz, ±0,1 dB' },
+          { etiqueta: 'Preénfasis', valor: 'Seleccionable en 25, 50 o 75 µs' }
+        ]
+      },
+      {
+        titulo: 'Alimentación y entorno',
+        anchoCompleto: true,
+        filas: [
+          { etiqueta: 'Alimentación', valor: '230 o 400 V CA ±15%, 50/60 Hz, monofásica o trifásica con neutro' },
+          { etiqueta: 'Factor de potencia', valor: 'Mayor a 0,98' },
+          { etiqueta: 'Fuentes', valor: 'Redundantes' },
+          { etiqueta: 'Enfriamiento', valor: 'Aire forzado con control de velocidad de ventiladores' },
+          { etiqueta: 'Altitud máxima de operación', valor: '4.000 m' },
+          { etiqueta: 'Humedad relativa', valor: 'De 0 a 95%, sin condensación' },
+          { etiqueta: 'MTBF', valor: 'Mayor a 20.000 horas' },
+          { etiqueta: 'Gabinete', valor: '28 unidades de rack' },
+          { etiqueta: 'Telemetría', valor: 'Ethernet con monitoreo web' }
+        ]
+      }
+    ]
+  },
   {
     id: 'shure-blx24r-sm58',
     slug: 'shure-blx24r-sm58',
