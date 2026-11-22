@@ -42,3 +42,6 @@ testem.log
 Thumbs.db
 
 tools/originales/
+
+# Graphify output
+graphify-out/
