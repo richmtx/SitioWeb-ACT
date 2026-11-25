@@ -113,6 +113,47 @@
     text-align: right;
 }
 
+/* Redes: grupo aparte, por eso 16px abajo (+7px del gap) y no solo el gap */
+.pie__redes {
+    margin: 0 0 9px;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.pie__red {
+    --red-lado: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--red-lado);
+    height: var(--red-lado);
+    border-radius: 50%;
+    background: var(--act-red-fondo);
+    border: 1px solid var(--act-red-borde);
+    color: var(--act-red-icono);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pie__red svg {
+    width: 17px;
+    height: 17px;
+    fill: currentColor;
+}
+
+.pie__red:hover,
+.pie__red:focus-visible {
+    background: var(--act-red-fondo-activo);
+    color: var(--act-superficie);
+}
+
+.pie__red:focus-visible {
+    outline: 2px solid var(--act-superficie);
+    outline-offset: 3px;
+}
+
 .pie__dato,
 .pie__legal {
     margin: 0;
@@ -172,5 +213,13 @@
 
     .pie__datos {
         text-align: left;
+    }
+
+    .pie__redes {
+        justify-content: flex-start;
+    }
+
+    .pie__red {
+        --red-lado: 44px;
     }
 }
