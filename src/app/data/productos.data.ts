@@ -579,7 +579,7 @@ export const PRODUCTOS: Producto[] = [
     descripcion: 'Micrófono vocal dinámico de diseño clásico, con cuerpo cromado satinado y montura giratoria ' +
       'integrada. Respuesta de 50 Hz a 15 kHz.',
     // Ficha: folleto oficial de Shure de 2009, "Shure Classic Microphones Product Brochure". Cubre cinco
-    // micrófonos de la colección clásica y no solo el 55SH. Si más adelante se consigue la hoja de
+    // micrófonos de la colección clásica y no solo el 55SH. Cuando se tenga el archivo de la hoja de
     // especificaciones del 55SH en particular, esa reemplaza a este folleto.
     ficha: '/fichas/shure-55sh.pdf',
     datosClave: ['Dinámico cardioide', 'De 50 Hz a 15 kHz', 'Cuerpo cromado', '625 g', 'Interruptor integrado'],
