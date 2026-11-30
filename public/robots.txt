@@ -1,6 +1,4 @@
-# TEMPORAL: el sitio aun no sale a produccion.
-# Al lanzar, cambiar Disallow: / por Disallow:
 User-agent: *
-Disallow: /
+Disallow:
 
 Sitemap: https://act-tdt.com/sitemap.xml

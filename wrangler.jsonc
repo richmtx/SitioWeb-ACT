@@ -1,0 +1,12 @@
+{
+  "name": "sitioweb-act",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    // Salida estática del prerenderizado de Angular (angular.json: outputPath + "browser")
+    "directory": "./dist/sw-act/browser",
+    // tools/sitemap.mjs copia la 404 a la raíz de la salida
+    "not_found_handling": "404-page",
+    // Canónicas y sitemap usan URL sin diagonal final
+    "html_handling": "drop-trailing-slash"
+  }
+}
