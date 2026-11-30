@@ -566,8 +566,10 @@ export const PRODUCTOS: Producto[] = [
       }
     ]
   },
-  // Shure 55SH: especificaciones tomadas de la hoja oficial de Shure. Faltan las dimensiones, porque en
-  // ese documento solo aparecen en un diagrama acotado, no en texto.
+  // Shure 55SH: especificaciones tomadas de la hoja de especificaciones del 55SH Series II de Shure,
+  // archivo 455-Shure55SHIISpecSheet.pdf. Ese documento no es el PDF enlazado en el campo ficha, que es
+  // el folleto de la Classic Collection de 2009. Faltan las dimensiones, porque en la hoja de
+  // especificaciones solo aparecen en un diagrama acotado, no en texto.
   {
     id: 'shure-55sh-series-ii',
     slug: 'shure-55sh-series-ii',
@@ -576,6 +578,10 @@ export const PRODUCTOS: Producto[] = [
     modelo: '55SH Series II',
     descripcion: 'Micrófono vocal dinámico de diseño clásico, con cuerpo cromado satinado y montura giratoria ' +
       'integrada. Respuesta de 50 Hz a 15 kHz.',
+    // Ficha: folleto oficial de Shure de 2009, "Shure Classic Microphones Product Brochure". Cubre cinco
+    // micrófonos de la colección clásica y no solo el 55SH. Si más adelante se consigue la hoja de
+    // especificaciones del 55SH en particular, esa reemplaza a este folleto.
+    ficha: '/fichas/shure-55sh.pdf',
     datosClave: ['Dinámico cardioide', 'De 50 Hz a 15 kHz', 'Cuerpo cromado', '625 g', 'Interruptor integrado'],
     descripcionLarga:
       'Micrófono vocal dinámico de diseño clásico, con carcasa de fundición a presión cromada. La montura ' +
