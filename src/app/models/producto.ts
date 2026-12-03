@@ -1,7 +1,8 @@
-/** Las mismas cinco de la columna Productos del pie, en el mismo orden */
+/** Orden fijado por ACT: es el de las fichas de filtro del catálogo */
 export const CATEGORIAS = [
   'Radio AM, FM y TV',
   'Audio profesional',
+  'Antenas y consolas',
   'Micrófonos y soportes',
   'Cables y conectores',
   'Media y streaming'
@@ -14,6 +15,7 @@ export type Categoria = typeof CATEGORIAS[number];
 export const COLOR_CATEGORIA: Record<Categoria, string> = {
   'Radio AM, FM y TV': 'var(--smpte-amarillo)',
   'Audio profesional': 'var(--smpte-cian)',
+  'Antenas y consolas': 'var(--smpte-azul)',
   'Micrófonos y soportes': 'var(--smpte-verde)',
   'Cables y conectores': 'var(--smpte-magenta)',
   'Media y streaming': 'var(--smpte-rojo)'

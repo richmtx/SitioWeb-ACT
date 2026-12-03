@@ -1,6 +1,6 @@
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { PRODUCTOS } from '../../../../data/productos.data';
 import { CATEGORIAS, Categoria, Producto } from '../../../../models/producto';
 import { CotizacionService } from '../../../../services/cotizacion.service';
@@ -12,7 +12,7 @@ const normalizar = (texto: string) =>
 
 @Component({
   selector: 'app-productos-catalogo',
-  imports: [ProductoTarjetaComponent],
+  imports: [ProductoTarjetaComponent, RouterLink],
   templateUrl: './catalogo.component.html',
   styleUrl: './catalogo.component.css'
 })
@@ -37,6 +37,14 @@ export class ProductosCatalogoComponent {
       (!categoria || p.categoria === categoria) &&
       (!marca || p.marca === marca) &&
       (!texto || normalizar(`${p.marca} ${p.modelo}`).includes(texto)));
+  });
+
+  /** La categoría elegida no tiene ningún producto en el catálogo, con o sin
+      los otros filtros: su aviso invita a cotizar en lugar de limpiar filtros.
+      Público: la página lo lee para no repetir la caja de cierre debajo */
+  readonly categoriaVacia = computed(() => {
+    const categoria = this.categoria();
+    return categoria !== null && !PRODUCTOS.some(p => p.categoria === categoria);
   });
 
   /** Ids que ya están en la solicitud */

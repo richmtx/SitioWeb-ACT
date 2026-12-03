@@ -21,6 +21,10 @@ const DETALLES: Record<Categoria, Detalle> = {
     icono: 'M6 3v10M6 16v5M12 3v3M12 9v12M18 3v12M18 18v3M4 13h4v3H4zM10 6h4v3h-4zM16 15h4v3h-4z',
     descripcion: 'Mezcladoras, procesadores y amplificación.'
   },
+  'Antenas y consolas': {
+    icono: 'M3.5 6.5a8 8 0 0 0 11 11ZM9 12l4.5-4.5M13.5 6.3a1.2 1.2 0 1 0 0 2.4a1.2 1.2 0 1 0 0-2.4M7.5 17v4M4.5 21h6',
+    descripcion: 'Antenas de transmisión y consolas de cabina.'
+  },
   'Micrófonos y soportes': {
     icono: 'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7',
     descripcion: 'Alámbricos, inalámbricos y accesorios.'

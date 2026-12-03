@@ -57,7 +57,7 @@
 
 .reticula {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
     margin: 0;
     padding: 0;
@@ -127,12 +127,6 @@
     font-size: 13.5px;
     font-weight: 700;
     color: var(--act-negro);
-}
-
-@media (max-width: 1279px) {
-    .reticula {
-        grid-template-columns: repeat(3, 1fr);
-    }
 }
 
 @media (max-width: 1023px) {

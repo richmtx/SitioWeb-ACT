@@ -2,7 +2,10 @@
      Regla de costura: la última sección antes del footer va en --act-superficie. -->
 <div class="productos">
   <app-productos-encabezado />
-  <app-productos-catalogo />
-  <app-caja-cierre titulo="¿No encuentra lo que busca?"
-                   texto="Manejamos muchas más marcas y modelos de los que aparecen aquí. Díganos qué necesita." />
+  <app-productos-catalogo #catalogo />
+  <!-- El aviso de categoría vacía ya lleva a cotizar: la caja repetiría lo mismo -->
+  @if (!catalogo.categoriaVacia()) {
+    <app-caja-cierre titulo="¿No encuentra lo que busca?"
+                     texto="Manejamos muchas más marcas y modelos de los que aparecen aquí. Díganos qué necesita." />
+  }
 </div>

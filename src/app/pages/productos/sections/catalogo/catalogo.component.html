@@ -52,6 +52,12 @@
           </li>
         }
       </ul>
+    } @else if (categoriaVacia()) {
+      <div class="vacio">
+        <p class="vacio__titulo">Estamos integrando estos equipos</p>
+        <p class="vacio__texto">Pronto estarán aquí las antenas y consolas. Mientras tanto, díganos qué necesita y le enviamos la cotización.</p>
+        <a class="vacio__boton" routerLink="/cotizacion">Solicitar cotización</a>
+      </div>
     } @else {
       <div class="vacio">
         <p class="vacio__titulo">No hay productos con esos filtros.</p>
