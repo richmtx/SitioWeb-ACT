@@ -1,4 +1,4 @@
-/** Orden fijado por ACT: es el de las fichas de filtro del catálogo */
+/** Orden fijado por ACT: lo siguen las fichas del catálogo, las tarjetas de Inicio y la columna Productos del pie */
 export const CATEGORIAS = [
   'Radio AM, FM y TV',
   'Audio profesional',

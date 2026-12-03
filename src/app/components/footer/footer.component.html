@@ -17,11 +17,9 @@
                 <nav class="pie__columna" aria-labelledby="pie-productos">
                     <h2 class="pie__titulo" id="pie-productos">Productos</h2>
                     <ul class="pie__lista">
-                        <li><a class="pie__enlace" routerLink="/productos">Radio AM, FM y TV</a></li>
-                        <li><a class="pie__enlace" routerLink="/productos">Audio profesional</a></li>
-                        <li><a class="pie__enlace" routerLink="/productos">Micrófonos y soportes</a></li>
-                        <li><a class="pie__enlace" routerLink="/productos">Cables y conectores</a></li>
-                        <li><a class="pie__enlace" routerLink="/productos">Media y streaming</a></li>
+                        @for (c of categorias; track c) {
+                            <li><a class="pie__enlace" routerLink="/productos">{{ c }}</a></li>
+                        }
                     </ul>
                 </nav>
 
