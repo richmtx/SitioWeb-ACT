@@ -1,4 +1,9 @@
 {
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+    "[markdown]": {
+        "files.trimTrailingWhitespace": false
+    },
     "workbench.colorCustomizations": {
         "activityBar.activeBackground": "#d4e9ff",
         "activityBar.activeBorder": "#15202b",
