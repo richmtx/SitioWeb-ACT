@@ -4,6 +4,8 @@ Sitio corporativo y catálogo de equipo profesional para radio y televisión de 
 
 **https://act-tdt.com**
 
+![Portada del sitio de ACT](docs/captura-inicio.png)
+
 Desarrollado por el Centro de Innovación Tecnológica del Instituto Tecnológico de Durango, bajo convenio de colaboración con ACT.
 
 ## Qué incluye
