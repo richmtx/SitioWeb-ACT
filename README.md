@@ -1,59 +1,68 @@
-# SwAct
+# Sitio web de ACT
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.27.
+Sitio corporativo y catálogo de equipo profesional para radio y televisión de **ACT, Audio y Consultoría en Televisión Digital Terrestre S.A. de C.V.** (Ciudad de México).
 
-## Development server
+**https://act-tdt.com**
 
-To start a local development server, run:
+Desarrollado por el Centro de Innovación Tecnológica del Instituto Tecnológico de Durango, bajo convenio de colaboración con ACT.
 
-```bash
-ng serve
-```
+## Qué incluye
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Catálogo de productos con especificaciones, tablas de modelos y fichas técnicas en PDF
+- Página de detalle por producto, con galería de imágenes
+- Solicitud de cotización: los equipos se agregan desde el catálogo y se envían juntos
+- Formulario de contacto
+- Los dos formularios escriben en una hoja de cálculo de Google, mediante Apps Script
+- Botón flotante de WhatsApp
 
-## Code scaffolding
+## Stack
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Angular 19, componentes standalone y signals
+- Prerenderizado estático (`outputMode: "static"`), sin servidor
+- Cloudflare Workers sirviendo los archivos estáticos
+- CSS propio, sin librerías de interfaz
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Correr en local
 
 ```bash
-ng build
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Queda en `http://localhost:4200`.
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Compilar
 
 ```bash
-ng test
+npm run build
 ```
 
-## Running end-to-end tests
+Genera las rutas prerenderizadas en `dist/sw-act/browser/`. El script de `postbuild` (`tools/sitemap.mjs`) escribe el `sitemap.xml` y copia la página 404 a la raíz de la salida.
 
-For end-to-end (e2e) testing, run:
+## Despliegue
 
-```bash
-ng e2e
-```
+Automático: cada push a `master` dispara una compilación en Cloudflare Workers Builds. La configuración del Worker está en `wrangler.jsonc`.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Estructura
 
-## Additional Resources
+| Carpeta | Contenido |
+|---|---|
+| `src/app/pages/` | Una carpeta por página, con sus secciones |
+| `src/app/components/` | Componentes compartidos |
+| `src/app/data/productos.data.ts` | El catálogo completo. Aquí se agregan y editan los productos |
+| `src/app/core/` | Configuración del sitio, estrategia de títulos y etiquetas SEO |
+| `public/img/productos/` | Fotografías de producto |
+| `public/fichas/` | Fichas técnicas en PDF |
+| `tools/` | Scripts que corren después de compilar |
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Convenciones
+
+**Las fotografías de producto van sobre fondo blanco puro.** Las tarjetas del catálogo aplican `mix-blend-mode: multiply`, así que una foto con fondo gris o negro aparece con un recuadro sucio alrededor. Tamaño de referencia: 1100 × 825 px.
+
+**El catálogo se edita en `productos.data.ts`.** Los comentarios de ese archivo documentan de dónde salió cada dato y qué información quedó pendiente de confirmar con el fabricante. Conviene conservarlos al agregar productos.
+
+**Mensajes de commit** en español, en una sola línea, con prefijo: `feat:`, `fix:`, `chore:`, `docs:`.
+
+## Créditos
+
+Código desarrollado en el CIT del Instituto Tecnológico de Durango. El contenido, las marcas, las fotografías y las fichas técnicas pertenecen a ACT y a sus respectivos fabricantes.
